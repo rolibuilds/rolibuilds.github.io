@@ -38,13 +38,7 @@
 
 /* Section rhythm for loose paragraphs */
 .cs .section .wrap > * + * { margin-top: var(--space-2); }
-.cs h3 { font-size: var(--subhead-fs); margin-top: var(--space-3); }
 .cs p, .cs li { max-width: var(--measure); }
-.cs__list { display: grid; gap: var(--space-1); padding-left: 1.25rem; list-style: disc; }
-.cs__list--plain { gap: .25rem; }
-.cs__video { margin-top: var(--space-3); }
-.cs__video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #000; border: 1px solid var(--color-border); border-radius: var(--radius); }
-.cs__video figcaption { margin-top: var(--space-1); font-size: .875rem; color: var(--color-muted); }
 
 /* Data tables in a card shell (.card tokens, .facts-label headers); rows stack below 40rem */
 .cs-tablecard { padding: 0; overflow: hidden; }
@@ -63,11 +57,6 @@
   .cs-table [data-label]::before { content: attr(data-label); display: block; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--color-muted); }
 }
 
-.cs__details { border: 1px solid var(--color-border); border-radius: var(--radius-sm); }
-.cs__details + .cs__details { margin-top: var(--space-1); }
-.cs__details summary { cursor: pointer; padding: .75rem var(--space-2); font-weight: 600; min-height: 2.75rem; }
-.cs__details[open] summary { border-bottom: 1px solid var(--color-border); }
-.cs__details > :not(summary) { margin: var(--space-2); }
 
 
 /* Diagrams: inline SVG, theme tokens only */
@@ -100,7 +89,10 @@
 
 
 /* Why I built it: loop graphic in the .about-open__inner split (shown on mobile too, below the text) */
-.about-open__inner > .about-open__art { display: block; width: min(100%, 20rem); margin: 0; justify-self: center; }
+.about-open__inner > .about-open__art { display: block; margin: 0; }
+.about-open__art.loop { width: min(100%, 20rem); justify-self: center; }
+.cs .about-open__inner:has(> .about-open__art) { align-items: start; }
+.cs-aside { max-width: none; }
 .loop svg { display: block; width: 100%; height: auto; }
 .lp-box { fill: var(--color-surface); stroke: var(--color-border-strong); stroke-width: 1.5; }
 .lp-box--accent { fill: var(--color-accent); stroke: var(--color-accent); }
@@ -151,3 +143,19 @@
 .cs-table--controls col:nth-child(4) { width: 24%; }
 .cs-table .cs-group th { padding-block: .75rem; color: var(--color-muted); background: color-mix(in srgb, var(--color-text) 5%, transparent); }
 @media (max-width: 39.99rem) { .cs-table .cs-group { padding: 0; } .cs-table .cs-group th { padding: .75rem var(--space-3); } }
+
+/* Build and testing, video, technical details */
+.cs .about-open__inner + .subhead { margin-top: var(--space-4); }
+.cs .card-grid + .hero__target { margin-top: var(--space-3); }
+.cs-video { gap: .5rem; margin-top: var(--space-4); }
+.cs-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--color-surface-alt); border-radius: var(--radius-sm); }
+.cs-video .stage__caption { max-width: none; margin: 0; }
+.cs-stack { display: grid; gap: var(--space-2); }
+.cs-details { padding-block: 0; }
+.cs-details summary { cursor: pointer; min-height: 3.25rem; display: flex; align-items: center; font-weight: 650; }
+.cs-details[open] summary { margin-bottom: var(--space-1); }
+.cs-details[open] { padding-bottom: var(--space-3); }
+.cs-details .proof-points { columns: 14rem 3; column-gap: var(--space-4); }
+.cs-details .proof-points li { break-inside: avoid; padding-block: .125rem; }
+
+.cs .card__title + p { margin-top: var(--space-1); }
