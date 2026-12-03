@@ -114,7 +114,7 @@
 
 /* Diagrams: compact version below 48rem, wide version from 48rem (the hidden one is display:none, so only one is exposed) */
 .dg__wide { display: none; }
-@media (min-width: 48rem) { .dg__compact { display: none; } .dg__wide { display: block; } }
+@media (min-width: 64rem) { .dg__compact { display: none; } .dg__wide { display: block; } }
 .dg .dg__wide svg { max-width: none; }
 .dgw-text { fill: var(--color-text); font: 500 16px var(--font-sans); }
 .dgw-text--on { fill: var(--color-on-accent); font-weight: 650; }
