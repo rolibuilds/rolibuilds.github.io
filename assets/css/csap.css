@@ -24,8 +24,9 @@
 .cs__decisions li::before { content: counter(d); position: absolute; left: 0; top: .05em; width: 1.5rem; height: 1.5rem; display: grid; place-items: center; border: 1px solid var(--color-accent); border-radius: 50%; color: var(--color-accent); font-size: .8125rem; font-weight: 700; }
 .cs__list { display: grid; gap: var(--space-1); padding-left: 1.25rem; list-style: disc; }
 .cs__list--plain { gap: .25rem; }
-.cs__demo { margin-top: var(--space-3); }
-.cs__demo .btn { display: inline-flex; align-items: center; }
+.cs__video { margin-top: var(--space-3); }
+.cs__video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #000; border: 1px solid var(--color-border); border-radius: var(--radius); }
+.cs__video figcaption { margin-top: var(--space-1); font-size: .875rem; color: var(--color-muted); }
 
 /* Tables: stack into labelled blocks under 640px */
 .cs-table { width: 100%; border-collapse: collapse; font-size: .9375rem; }
