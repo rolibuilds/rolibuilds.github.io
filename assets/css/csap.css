@@ -155,7 +155,7 @@
 /* Build and testing, video, technical details */
 .cs .about-open__inner + .subhead { margin-top: var(--space-4); }
 .cs .card-grid + .hero__target { margin-top: var(--space-3); }
-.cs-video { gap: .5rem; margin-top: var(--space-4); }
+.cs-video { gap: .5rem; max-width: 51.25rem; margin-inline: auto; margin-top: var(--space-4); }
 .cs-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--color-surface-alt); border-radius: var(--radius-sm); }
 .cs-video .stage__caption { max-width: none; margin: 0; }
 .cs-stack { display: grid; gap: var(--space-2); }
