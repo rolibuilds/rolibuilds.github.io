@@ -31,6 +31,7 @@
 <link rel="stylesheet" href="/assets/css/styles.css?v=20261203d">
 <link rel="stylesheet" href="/assets/css/csap.css?v=20261203d">
 <script src="/assets/js/main.js?v=20261125t" defer></script>
+<script src="/assets/js/csap-toc.js?v=20261203a" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -49,33 +50,45 @@
   </div>
 </header>
 <main id="main" class="cs">
-  <div class="cs__col">
 
-    <header class="cs__hero">
-      <p class="cs__back"><a href="/#built-csap">← Back to overview</a></p>
-      <p class="cs__status">Personal portfolio project · fictional data · MVP in progress</p>
-      <h1>CSAP: Corporate Services Automation Platform</h1>
-      <p class="cs__intro">A finance request and approval process with built-in budget controls, built on Microsoft Power Platform.</p>
-      <dl class="cs__stats" aria-label="At a glance">
-        <div><dt>custom tables</dt><dd>12</dd></div>
-        <div><dt>cloud flows</dt><dd>12</dd></div>
-        <div><dt>approval stages</dt><dd>2</dd></div>
-        <div><dt>currencies (HUF base)</dt><dd>5</dd></div>
-      </dl>
-      <nav class="cs__toc" aria-label="On this page">
-        <p>On this page: <a href="#why">Why</a> <span aria-hidden="true">·</span> <a href="#status">Where it stands</a> <span aria-hidden="true">·</span> <a href="#how">How it works</a> <span aria-hidden="true">·</span> <a href="#decisions">Decisions</a> <span aria-hidden="true">·</span> <a href="#controls">Controls</a> <span aria-hidden="true">·</span> <a href="#build">Build and testing</a> <span aria-hidden="true">·</span> <a href="#limits">Limits</a></p>
-      </nav>
-    </header>
+  <section class="hero hero--sub" aria-labelledby="hero-title">
+    <div class="wrap hero__inner">
+      <div class="hero__main">
+        <p class="cs__back" data-reveal><a href="/#built-csap">← Back to overview</a></p>
+        <p class="eyebrow" data-reveal>Personal portfolio project · fictional data · MVP in progress</p>
+        <h1 id="hero-title" data-reveal>CSAP: Corporate Services Automation Platform</h1>
+        <p class="lead" data-reveal>A finance request and approval process with built-in budget controls, built on Microsoft Power Platform.</p>
+        <ul class="hero__figures" data-reveal>
+          <li><strong>12</strong><span>custom tables</span></li>
+          <li><strong>12</strong><span>cloud flows</span></li>
+          <li><strong>2</strong><span>approval stages</span></li>
+          <li><strong>5</strong><span>currencies (HUF base)</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-    <section class="cs__section" id="why" aria-labelledby="why-t">
-      <h2 id="why-t">Why I built it</h2>
+  <div class="wrap cs-toc__wrap">
+    <nav class="cs-toc" aria-label="On this page" data-reveal>
+      <button type="button" class="cs-toc__btn" aria-expanded="false" aria-controls="cs-toc-list">On this page<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button>
+      <ul class="cs-toc__list" id="cs-toc-list">
+        <li><a href="#why">Why</a></li><li><a href="#status">Status</a></li><li><a href="#how">How it works</a></li><li><a href="#decisions">Decisions</a></li><li><a href="#controls">Controls</a></li><li><a href="#build">Testing</a></li><li><a href="#limits">Limits</a></li>
+      </ul>
+    </nav>
+  </div>
+
+<section class="section" id="why" aria-labelledby="why-t">
+    <div class="wrap">
+      <div class="section__head" data-reveal><h2 id="why-t">Why I built it</h2></div>
       <p>Recurring budget lines are a good place to start automating. The steps repeat and follow clear rules: plan, forecast, check the remaining budget before each approval, track the actuals. Time invested in automating them is worth it, because the capacity it frees up can go into more creative work, often into automating the next process. That loop is what motivates me.</p>
       <p>That was the starting point for CSAP. The question was simple: why shouldn’t one system handle the whole thing? Not only the numbers, but also the part that usually sits outside them, the request itself. So I built the request and approval process into the same system.</p>
       <p>The aim is a single place where a spending request, its approval status and its budget position remain aligned, with financial and approval rules enforced by the system rather than relying on people to remember them. The current version covers the request, approval and budget-protection core. Actual costs, reconciliation and reporting are the next layers.</p>
-    </section>
+    </div>
+  </section>
 
-    <section class="cs__section" id="status" aria-labelledby="status-t">
-      <h2 id="status-t">Where it stands</h2>
+    <section class="section" id="status" aria-labelledby="status-t">
+    <div class="wrap">
+      <div class="section__head" data-reveal><h2 id="status-t">Where it stands</h2></div>
       <table class="cs-table">
         <thead><tr><th scope="col">Status</th><th scope="col">What</th></tr></thead>
         <tbody>
@@ -85,10 +98,12 @@
           <tr><th scope="row" data-label="Status">Outside the MVP by choice</th><td data-label="What">Budget reallocation, multi-round clarification, re-pricing at approval (a fresh exchange-rate snapshot, with the difference settled against the budget)</td></tr>
         </tbody>
       </table>
-    </section>
+    </div>
+  </section>
 
-    <section class="cs__section" id="how" aria-labelledby="how-t">
-      <h2 id="how-t">How it works</h2>
+    <section class="section section--tint" id="how" aria-labelledby="how-t">
+    <div class="wrap">
+      <div class="section__head" data-reveal><h2 id="how-t">How it works</h2></div>
       <figure class="dg dg--life" id="diagram-lifecycle">
 <p class="sr-only" id="dl-d">A request moves from Draft to Submitted, then Pending Direct Manager Approval, then Pending Department Lead Approval, then Approved. Both approval stages can reject the request, which ends as Rejected. Each approval stage can send a clarification back to the previous stage. A planned Completed state follows Approved.</p>
 <svg viewBox="0 0 360 560" role="img" aria-label="Request lifecycle state diagram" aria-describedby="dl-d">
@@ -153,10 +168,12 @@
           <tr><th scope="row" data-label="Scenario">Split</th><td data-label="Example (fictional, HUF)">Request 800,000, Department available 500,000, Directorate 2,000,000</td><td data-label="Result"><span class="cs__line">Department 500,000</span><span class="cs__line">Directorate 300,000</span></td></tr>
         </tbody>
       </table>
-    </section>
+    </div>
+  </section>
 
-    <section class="cs__section" id="decisions" aria-labelledby="decisions-t">
-      <h2 id="decisions-t">Design decisions</h2>
+    <section class="section" id="decisions" aria-labelledby="decisions-t">
+    <div class="wrap">
+      <div class="section__head" data-reveal><h2 id="decisions-t">Design decisions</h2></div>
       <p>Each decision below follows one principle: the financial position must be right at every step, not only at the end.</p>
       <ol class="cs__decisions">
         <li><strong>Hold first, reservation at commitment.</strong> I was determined not to check the budget only at approval. While a request waits, its amount is held, so no other request can claim the same part of the budget.</li>
@@ -164,10 +181,12 @@
         <li><strong>Exchange rate fixed at submission.</strong> The approver sees the HUF value that gets committed. Re-pricing at approval would be more precise, but for an MVP this is the right trade-off, and it could be added later.</li>
         <li><strong>The backend decides.</strong> Buttons can be hidden in the interface, but every action is checked again against who the user is and whose turn it is.</li>
       </ol>
-    </section>
+    </div>
+  </section>
 
-    <section class="cs__section" id="controls" aria-labelledby="controls-t">
-      <h2 id="controls-t">Controls</h2>
+    <section class="section" id="controls" aria-labelledby="controls-t">
+    <div class="wrap">
+      <div class="section__head" data-reveal><h2 id="controls-t">Controls</h2></div>
       <h3 id="budget-controls-t">Budget controls</h3>
       <table class="cs-table" aria-labelledby="budget-controls-t">
         <thead><tr><th scope="col">Control</th><th scope="col">What it protects</th><th scope="col">How it works</th><th scope="col">How I tested it</th></tr></thead>
@@ -187,10 +206,12 @@
           <tr><th scope="row" data-label="Control">Backend authority</th><td data-label="What it protects">Unauthorised decisions</td><td data-label="How it works">The current user must be the assigned approver or responder</td><td data-label="How I tested it">Invalid-responder test</td></tr>
         </tbody>
       </table>
-    </section>
+    </div>
+  </section>
 
-    <section class="cs__section" id="build" aria-labelledby="build-t">
-      <h2 id="build-t">How I built and tested it</h2>
+    <section class="section section--tint" id="build" aria-labelledby="build-t">
+    <div class="wrap">
+      <div class="section__head" data-reveal><h2 id="build-t">How I built and tested it</h2></div>
       <p>I came up with the idea of CSAP and started from the business needs: requirements, financial rules, process design and scope. Microsoft Copilot proposed the technical design, documented it and guided me through the implementation, which I built and tested step by step in Power Platform. I reviewed its proposals, rejected what didn’t fit the scope and checked that the controls hold in the automation itself, not only in the interface. The business logic, validation criteria and decisions stayed mine.</p>
       <p>I ran 60+ test requests during development. They are consolidated into a regression set of 25 scenarios covering submission, all three funding cases, approval, rejection, clarification, recovery after a forced failure and a smoke test after cleanup. All 25 pass in the current build.</p>
       <h3>Three things the tests caught</h3>
@@ -204,15 +225,19 @@
         <video controls muted preload="metadata" playsinline width="1920" height="1080" poster="/assets/video/csap-demo-poster.png" aria-label="CSAP demo video with fictional data"><source src="/assets/video/csap-demo.mp4" type="video/mp4"></video>
         <figcaption>Demo with fictional data.</figcaption>
       </figure>
-    </section>
+    </div>
+  </section>
 
-    <section class="cs__section" id="limits" aria-labelledby="limits-t">
-      <h2 id="limits-t">Limits</h2>
+    <section class="section" id="limits" aria-labelledby="limits-t">
+    <div class="wrap">
+      <div class="section__head" data-reveal><h2 id="limits-t">Limits</h2></div>
       <p>Not yet built: see “<a href="#status">Where it stands</a>”. Exchange rates are maintained semi-manually from the central bank’s published file.</p>
-    </section>
+    </div>
+  </section>
 
-    <section class="cs__section" id="technical" aria-labelledby="technical-t">
-      <h2 id="technical-t">Technical details</h2>
+    <section class="section" id="technical" aria-labelledby="technical-t">
+    <div class="wrap">
+      <div class="section__head" data-reveal><h2 id="technical-t">Technical details</h2></div>
       <details class="cs__details">
         <summary>Cloud flows (12)</summary>
         <ul class="cs__list cs__list--plain">
@@ -223,9 +248,9 @@
         <summary>Exchange-rate maintenance</summary>
         <p>Five currencies, HUF base, EUR/USD/GBP/CHF from historical central-bank rates, maintained with an Excel VBA utility that produces a macro-free XLSX which is imported into Dataverse.</p>
       </details>
-    </section>
+    </div>
+  </section>
 
-  </div>
 </main>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "97649c5a8bd44e4db06e0d019a4d0b42"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
