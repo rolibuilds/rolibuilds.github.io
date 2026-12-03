@@ -49,19 +49,21 @@
 .cs__video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #000; border: 1px solid var(--color-border); border-radius: var(--radius); }
 .cs__video figcaption { margin-top: var(--space-1); font-size: .875rem; color: var(--color-muted); }
 
-/* Tables: stack into labelled blocks under 640px */
-.cs-table { width: 100%; border-collapse: collapse; font-size: .9375rem; }
-.cs-table th, .cs-table td { padding: .75rem .75rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--color-border); }
-.cs-table thead th { font-size: .8125rem; letter-spacing: .06em; text-transform: uppercase; color: var(--color-muted); border-bottom-color: var(--color-border-strong); }
+/* Data tables in a card shell (.card tokens, .facts-label headers); rows stack below 40rem */
+.cs-tablecard { padding: 0; overflow: hidden; }
+.cs-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .9375rem; line-height: 1.55; }
+.cs-table th, .cs-table td { padding: var(--space-2) var(--space-3); text-align: left; vertical-align: top; border-top: 1px solid var(--color-border); overflow-wrap: break-word; }
+.cs-table thead th { padding-block: var(--space-2) .75rem; border-top: 0; border-bottom: 1px solid var(--color-border-strong); }
 .cs-table tbody th { font-weight: 650; }
+.cs-table--status col:first-child { width: 26%; }
 @media (max-width: 39.99rem) {
+  .cs-table colgroup { display: none; }
   .cs-table, .cs-table tbody, .cs-table tr, .cs-table th, .cs-table td { display: block; width: 100%; }
   .cs-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .cs-table tr { margin-bottom: var(--space-2); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); }
-  .cs-table th, .cs-table td { border-bottom: 0; padding: .5rem var(--space-2); }
-  .cs-table tr > :first-child { padding-top: var(--space-2); }
-  .cs-table tr > :last-child { padding-bottom: var(--space-2); }
-  .cs-table [data-label]::before { content: attr(data-label); display: block; font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--color-muted); }
+  .cs-table tr { padding: var(--space-2) var(--space-3); border-top: 1px solid var(--color-border); }
+  .cs-table tbody tr:first-child { border-top: 0; }
+  .cs-table th, .cs-table td { padding: .25rem 0; border: 0; }
+  .cs-table [data-label]::before { content: attr(data-label); display: block; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--color-muted); }
 }
 
 .cs__details { border: 1px solid var(--color-border); border-radius: var(--radius-sm); }
@@ -136,3 +138,18 @@
 .lp-line { fill: none; stroke: var(--color-muted); stroke-width: 2; }
 .lp-line--loop { stroke-dasharray: 5 4; }
 .lp-head { fill: var(--color-muted); }
+
+/* Diagrams: compact version below 48rem, wide version from 48rem (the hidden one is display:none, so only one is exposed) */
+.dg__wide { display: none; }
+@media (min-width: 48rem) { .dg__compact { display: none; } .dg__wide { display: block; } }
+.dg .dg__wide svg { max-width: none; }
+.dg--hold .dg__wide svg { max-width: none; }
+.dgw-text { fill: var(--color-text); font: 500 16px var(--font-sans); }
+.dgw-text--on { fill: var(--color-on-accent); font-weight: 650; }
+.dgw-text--strong { font-weight: 700; }
+.dgw-small { fill: var(--color-muted); font: 500 14px var(--font-sans); }
+.dg-node--accent { fill: var(--color-accent); stroke: var(--color-accent); }
+.section--tint .dg-node:not(.dg-node--planned):not(.dg-node--accent):not(.dg-node--end) { fill: var(--color-bg); }
+.section--tint .dg-node--end { fill: var(--color-surface-alt); }
+.dg-text--strong { font-weight: 700; }
+.cs__bridge { color: var(--color-muted); }

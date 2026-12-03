@@ -105,22 +105,27 @@
   <section class="section" id="status" aria-labelledby="status-t">
     <div class="wrap">
       <div class="section__head" data-reveal><h2 id="status-t">Where it stands</h2></div>
-      <table class="cs-table">
-        <thead><tr><th scope="col">Status</th><th scope="col">What</th></tr></thead>
-        <tbody>
-          <tr><th scope="row" data-label="Status">Implemented and tested</th><td data-label="What">Request submission, currency conversion, funding split, budget holds, two-stage approval, clarification, rejection, budget reservation at final approval. A 25-scenario regression set, all passing</td></tr>
-          <tr><th scope="row" data-label="Status">Partly tested</th><td data-label="What">Multi-user security (limited by the test environment)</td></tr>
-          <tr><th scope="row" data-label="Status">Planned</th><td data-label="What">Actual costs and reconciliation, consumption and release of reservations, Power BI plan-versus-actual view, final user interface</td></tr>
-          <tr><th scope="row" data-label="Status">Outside the MVP by choice</th><td data-label="What">Budget reallocation, multi-round clarification, re-pricing at approval (a fresh exchange-rate snapshot, with the difference settled against the budget)</td></tr>
-        </tbody>
-      </table>
+      <div class="card cs-tablecard" data-reveal>
+        <table class="cs-table cs-table--status">
+          <colgroup><col><col></colgroup>
+          <thead><tr><th scope="col" class="facts-label">Status</th><th scope="col" class="facts-label">What</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" data-label="Status">Implemented and tested</th><td data-label="What">Request submission, currency conversion, funding split, budget holds, two-stage approval, clarification, rejection, budget reservation at final approval. A 25-scenario regression set, all passing</td></tr>
+            <tr><th scope="row" data-label="Status">Partly tested</th><td data-label="What">Multi-user security (limited by the test environment)</td></tr>
+            <tr><th scope="row" data-label="Status">Planned</th><td data-label="What">Actual costs and reconciliation, consumption and release of reservations, Power BI plan-versus-actual view, final user interface</td></tr>
+            <tr><th scope="row" data-label="Status">Outside the MVP by choice</th><td data-label="What">Budget reallocation, multi-round clarification, re-pricing at approval (a fresh exchange-rate snapshot, with the difference settled against the budget)</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
 
     <section class="section section--tint" id="how" aria-labelledby="how-t">
     <div class="wrap">
       <div class="section__head" data-reveal><h2 id="how-t">How it works</h2></div>
-      <figure class="dg dg--life" id="diagram-lifecycle">
+      <p class="lead" data-reveal>A request is submitted, converted to HUF if needed, and checked against the available budget. The amount is held while the request waits for approval. Final approval by the Department Lead is the commitment event: the hold becomes a budget reservation.</p>
+      <figure class="dg dg--life" id="diagram-lifecycle" data-reveal>
+        <div class="dg__compact">
 <p class="sr-only" id="dl-d">A request moves from Draft to Submitted, then Pending Direct Manager Approval, then Pending Department Lead Approval, then Approved. Both approval stages can reject the request, which ends as Rejected. Each approval stage can send a clarification back to the previous stage. A planned Completed state follows Approved.</p>
 <svg viewBox="0 0 360 560" role="img" aria-label="Request lifecycle state diagram" aria-describedby="dl-d">
 <defs><marker id="dg-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head" d="M0 0 10 5 0 10z"/></marker></defs>
@@ -147,9 +152,31 @@
 <rect class="dg-node dg-node--planned" x="20" y="540" width="44" height="12" rx="3"/><text class="dg-small" x="76" y="550">Planned, not yet built</text>
 </g>
 </svg>
-</figure>
-      <p>A request is submitted, converted to HUF if needed, and checked against the available budget. The amount is held while the request waits for approval. Final approval by the Department Lead is the commitment event: the hold becomes a budget reservation.</p>
-      <figure class="dg dg--hold" id="diagram-hold-reservation">
+        </div>
+        <div class="dg__wide">
+<p class="sr-only" id="dlw-d">A request moves from Draft to Submitted, then Pending Direct Manager Approval, then Pending Department Lead Approval, then Approved. Both approval stages can reject the request, which ends as Rejected. Each approval stage can send a clarification back to the previous stage. A planned Completed state follows Approved.</p>
+<svg viewBox="0 0 1100 440" role="img" aria-label="Request lifecycle state diagram" aria-describedby="dlw-d">
+<defs><marker id="dgw-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="dg-head" d="M0 0 10 5 0 10z"/></marker></defs>
+<rect class="dg-node" x="15" y="150" width="170" height="64" rx="10"/><text class="dgw-text" text-anchor="middle"><tspan x="100" y="187.5">Draft</tspan></text>
+<rect class="dg-node" x="240" y="150" width="170" height="64" rx="10"/><text class="dgw-text" text-anchor="middle"><tspan x="325" y="187.5">Submitted</tspan></text>
+<rect class="dg-node" x="465" y="150" width="170" height="64" rx="10"/><text class="dgw-text" text-anchor="middle"><tspan x="550" y="177.5">Pending Direct</tspan><tspan x="550" y="197.5">Manager Approval</tspan></text>
+<rect class="dg-node" x="690" y="150" width="170" height="64" rx="10"/><text class="dgw-text" text-anchor="middle"><tspan x="775" y="177.5">Pending Department</tspan><tspan x="775" y="197.5">Lead Approval</tspan></text>
+<rect class="dg-node dg-node--accent" x="915" y="150" width="170" height="64" rx="10"/><text class="dgw-text dgw-text--on" text-anchor="middle"><tspan x="1000" y="187.5">Approved</tspan></text>
+<rect class="dg-node dg-node--end" x="587" y="290" width="150" height="56" rx="10"/><text class="dgw-text" text-anchor="middle"><tspan x="662" y="323.5">Rejected</tspan></text>
+<rect class="dg-node dg-node--planned" x="915" y="290" width="170" height="56" rx="10"/><text class="dgw-text" text-anchor="middle"><tspan x="1000" y="323.5">Completed (planned)</tspan></text>
+<g class="dg-line" marker-end="url(#dgw-ah)"><path d="M189 182H236"/><path d="M414 182H461"/><path d="M639 182H686"/><path d="M864 182H911"/><path d="M560 214 610 286"/><path d="M765 214 714 286"/></g>
+<path class="dg-line dg-line--planned" d="M1000 214V286" marker-end="url(#dgw-ah)"/>
+<g class="dg-line dg-line--clar" marker-end="url(#dgw-ah)"><path d="M520 150C520 66 355 66 355 146"/><path d="M745 150C745 66 580 66 580 146"/></g>
+<text class="dgw-small" x="437" y="84" text-anchor="middle">clarification</text><text class="dgw-small" x="662" y="84" text-anchor="middle">clarification</text>
+<path class="dg-line" d="M15 410H60" marker-end="url(#dgw-ah)"/><text class="dgw-small" x="72" y="415" text-anchor="start">Forward step or rejection</text>
+<path class="dg-line dg-line--clar" d="M340 410H385" marker-end="url(#dgw-ah)"/><text class="dgw-small" x="397" y="415" text-anchor="start">Clarification returns to previous stage</text>
+<rect class="dg-node dg-node--planned" x="770" y="399" width="44" height="22" rx="4"/><text class="dgw-small" x="826" y="415" text-anchor="start">Planned, not yet built</text>
+</svg>
+        </div>
+      </figure>
+      <p class="cs__bridge" data-reveal>The amount held while a request waits becomes a reservation at final approval.</p>
+      <figure class="dg dg--hold" id="diagram-hold-reservation" data-reveal>
+        <div class="dg__compact">
 <svg viewBox="0 0 360 156" role="img" aria-label="Hold and reservation timeline: the hold is created at submit and stays through Direct Manager approval and Department Lead approval; at final approval the reservation is created and the hold released.">
 <line class="dg-axis" x1="45" y1="30" x2="300" y2="30"/>
 <circle class="dg-dot" cx="45" cy="30" r="8"/><circle class="dg-dot" cx="125" cy="30" r="8"/><circle class="dg-dot" cx="212" cy="30" r="8"/>
@@ -157,13 +184,29 @@
 <text class="dg-text" text-anchor="middle"><tspan x="45" y="58">Submit</tspan><tspan x="45" y="73">hold</tspan><tspan x="45" y="88">created</tspan></text>
 <text class="dg-text" text-anchor="middle"><tspan x="125" y="58">Direct</tspan><tspan x="125" y="73">Manager</tspan><tspan x="125" y="88">approval</tspan></text>
 <text class="dg-text" text-anchor="middle"><tspan x="212" y="58">Department</tspan><tspan x="212" y="73">Lead</tspan><tspan x="212" y="88">approval</tspan></text>
-<text class="dg-text dg-text--accent" text-anchor="middle"><tspan x="300" y="58">Reservation</tspan><tspan x="300" y="73">created, hold</tspan><tspan x="300" y="88">released</tspan></text>
+<text class="dg-text dg-text--strong" text-anchor="middle"><tspan x="300" y="58">Reservation</tspan><tspan x="300" y="73">created, hold</tspan><tspan x="300" y="88">released</tspan></text>
 <rect class="dg-hold" x="37" y="112" width="251" height="16" rx="8"/>
 <text class="dg-small" x="162.5" y="124" text-anchor="middle">Amount held</text>
 <rect class="dg-resv" x="290" y="112" width="20" height="16" rx="8"/>
-<text class="dg-small dg-small--accent" x="310" y="146" text-anchor="end">Reserved</text>
+<text class="dg-small" x="310" y="146" text-anchor="end">Reserved</text>
 </svg>
-</figure>
+        </div>
+        <div class="dg__wide">
+<svg viewBox="0 0 1100 190" role="img" aria-label="Hold and reservation timeline: the hold is created at submit and stays through Direct Manager approval and Department Lead approval; at final approval the reservation is created and the hold released.">
+<line class="dg-axis" x1="100" y1="30" x2="1000" y2="30"/>
+<circle class="dg-dot" cx="100" cy="30" r="10"/><circle class="dg-dot" cx="400" cy="30" r="10"/><circle class="dg-dot" cx="700" cy="30" r="10"/>
+<circle class="dg-dot dg-dot--accent" cx="1000" cy="30" r="12"/>
+<text class="dgw-text" text-anchor="middle"><tspan x="100" y="72">Submit</tspan><tspan x="100" y="94">hold created</tspan></text>
+<text class="dgw-text" text-anchor="middle"><tspan x="400" y="72">Direct Manager</tspan><tspan x="400" y="94">approval</tspan></text>
+<text class="dgw-text" text-anchor="middle"><tspan x="700" y="72">Department Lead</tspan><tspan x="700" y="94">approval</tspan></text>
+<text class="dgw-text dgw-text--strong" text-anchor="middle"><tspan x="1000" y="72">Reservation created,</tspan><tspan x="1000" y="94">hold released</tspan></text>
+<rect class="dg-hold" x="90" y="122" width="896" height="22" rx="11"/>
+<text class="dgw-small" x="538" y="138" text-anchor="middle">Amount held</text>
+<rect class="dg-resv" x="988" y="122" width="24" height="22" rx="11"/>
+<text class="dgw-small" x="1012" y="172" text-anchor="end">Reserved</text>
+</svg>
+        </div>
+      </figure>
       <p>Funding follows one rule: Department capacity first, the Directorate envelope for the remainder. If both together can’t cover the request, submission is blocked.</p>
       <figure class="split" id="visual-split" role="img" aria-label="Illustrative example, fictional data: a spending request of HUF 800,000 is funded by Department 500,000 and Directorate 300,000.">
 <p class="split__eyebrow">Illustrative example · Fictional data</p>
