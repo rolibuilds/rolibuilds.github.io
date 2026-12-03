@@ -197,3 +197,16 @@
 .sw-label { fill: var(--color-text); font: 500 15px var(--font-sans); }
 .sw-bar { fill: var(--color-accent-soft); }
 @media (min-width: 64rem) { .dg--hold { display: none; } }
+
+/* Mobile and tablet consistency (below 64rem only; desktop is untouched) */
+.cs .cs-hold-note { margin-top: var(--space-2); max-width: none; }
+@media (min-width: 64rem) { .cs-hold-note { display: none; } }
+@media (max-width: 47.99rem) {
+  .dg__compact .dg-text { font-size: 13.2px; }
+  .dg__compact .dg-small { font-size: 13.2px; }
+}
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .dg--life .dg__compact svg { max-width: 40rem; }
+  .dg--life .dg__compact svg, .dg--hold .dg__compact svg { margin-inline: auto; }
+}
+@media (max-width: 63.99rem) { .cs__back a { padding-block: 4px; } }

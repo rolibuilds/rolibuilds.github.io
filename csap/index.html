@@ -29,7 +29,7 @@
 <link rel="preload" href="/assets/fonts/InterVariable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/js/theme-init.js?v=20261124"></script>
 <link rel="stylesheet" href="/assets/css/styles.css?v=20261203d">
-<link rel="stylesheet" href="/assets/css/csap.css?v=20261204t">
+<link rel="stylesheet" href="/assets/css/csap.css?v=20261204v">
 <script src="/assets/js/main.js?v=20261125t" defer></script>
 <script src="/assets/js/csap-toc.js?v=20261204a" defer></script>
 </head>
@@ -126,7 +126,7 @@
       <div class="section__head cs-head" data-reveal><h2 id="how-t">How it works</h2><p class="lead">A request is submitted, converted to HUF if needed, and checked against the available budget. The amount is held while the request waits for approval. Final approval by the Department Lead is the commitment event: the hold becomes a budget reservation.</p></div>
       <figure class="dg dg--life" id="diagram-lifecycle" data-reveal>
         <div class="dg__compact">
-<p class="sr-only" id="dl-d">A request moves from Draft to Submitted, then Pending Direct Manager Approval, then Pending Department Lead Approval, then Approved. Both approval stages can reject the request, which ends as Rejected. Each approval stage can send a clarification back to the previous stage. A planned Completed state follows Approved.</p>
+<p class="sr-only" id="dl-d">A request moves from Draft to Submitted, then Pending Direct Manager Approval, then Pending Department Lead Approval, then Approved. Both approval stages can reject the request, which ends as Rejected. Each approval stage can send a clarification back to the previous stage. A planned Completed state follows Approved. If the request is rejected at either approval stage, the hold is released and no reservation is made.</p>
 <svg viewBox="0 0 360 560" role="img" aria-label="Request lifecycle state diagram" aria-describedby="dl-d">
 <defs><marker id="dg-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head" d="M0 0 10 5 0 10z"/></marker></defs>
 <rect class="dg-node" x="80" y="16" width="170" height="48" rx="8"/><text class="dg-text" text-anchor="middle"><tspan x="165" y="44.5">Draft</tspan></text>
@@ -184,7 +184,8 @@
       <p class="cs__bridge" data-reveal>The amount held while a request waits becomes a reservation at final approval.</p>
       <figure class="dg dg--hold" id="diagram-hold-reservation" data-reveal>
         <div class="dg__compact">
-<svg viewBox="0 0 360 156" role="img" aria-label="Hold and reservation timeline: the hold is created at submit and stays through Direct Manager approval and Department Lead approval; at final approval the reservation is created and the hold released.">
+<p class="sr-only" id="dh-d">The hold is created when the request is submitted and stays through Direct Manager approval and Department Lead approval. At final approval the reservation is created and the hold released. If the request is rejected at either approval stage, the hold is released and no reservation is made.</p>
+<svg viewBox="0 0 360 156" role="img" aria-describedby="dh-d" aria-label="Hold and reservation timeline: the hold is created at submit and stays through Direct Manager approval and Department Lead approval; at final approval the reservation is created and the hold released.">
 <line class="dg-axis" x1="45" y1="30" x2="300" y2="30"/>
 <circle class="dg-dot" cx="45" cy="30" r="8"/><circle class="dg-dot" cx="125" cy="30" r="8"/><circle class="dg-dot" cx="212" cy="30" r="8"/>
 <circle class="dg-dot dg-dot--accent" cx="300" cy="30" r="10"/>
@@ -198,6 +199,7 @@
 <text class="dg-small" x="300" y="146" text-anchor="middle">Amount reserved</text>
 </svg>
         </div>
+        <p class="stage__caption cs-hold-note">If rejected: hold released, no reservation</p>
       </figure>
       <p class="cs-funding" data-reveal>Funding follows one rule: Department capacity first, the Directorate envelope for the remainder. If both together can’t cover the request, submission is blocked.</p>
       <p class="facts-label" data-reveal>Illustrative examples · fictional data</p>
@@ -283,9 +285,9 @@
       </div>
       <h3 class="subhead" data-reveal>Three major things the tests caught</h3>
       <ul class="card-grid card-grid--3">
-          <li data-reveal><article class="card"><h3 class="card__title">Rejected requests kept consuming budget.</h3><p>Rejecting closed the request but did not release its holds. Fixed, and rejection retested at both stages.</p></article></li>
-          <li data-reveal><article class="card"><h3 class="card__title">Available budget went up again after final approval.</h3><p>The hold had been replaced by a reservation that the availability formula did not count. Commitments now reduce capacity in both the approval view and the submission check.</p></article></li>
-          <li data-reveal><article class="card"><h3 class="card__title">A failed reservation still reported success.</h3><p>An obsolete success path was left reachable. I removed it and kept only the guarded one.</p></article></li>
+          <li data-reveal><article class="card"><h4 class="card__title">Rejected requests kept consuming budget.</h4><p>Rejecting closed the request but did not release its holds. Fixed, and rejection retested at both stages.</p></article></li>
+          <li data-reveal><article class="card"><h4 class="card__title">Available budget went up again after final approval.</h4><p>The hold had been replaced by a reservation that the availability formula did not count. Commitments now reduce capacity in both the approval view and the submission check.</p></article></li>
+          <li data-reveal><article class="card"><h4 class="card__title">A failed reservation still reported success.</h4><p>An obsolete success path was left reachable. I removed it and kept only the guarded one.</p></article></li>
       </ul>
       <p class="hero__target" data-reveal>The lesson: “the flow checker passed” proves little. Each of these looked correct in the designer and was wrong in what it meant for the budget.</p>
       <div class="card cs-video" data-reveal>
