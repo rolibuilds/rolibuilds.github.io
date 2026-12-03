@@ -1,22 +1,43 @@
 /* CSAP case-study page. Loaded after styles.css; uses only its tokens. */
-.cs { padding-block: clamp(2rem, 6vw, 4rem) var(--section-y); }
-.cs__col { width: min(100% - 2 * var(--space-2), var(--wrap)); margin-inline: auto; }
-.cs__col > * + *, .cs__hero > * + * { margin-top: 0; }
-.cs__hero > * + * { margin-top: var(--space-3); }
-.cs__status { color: var(--color-muted); font-size: .875rem; font-weight: 500; }
-.cs h1 { font-size: clamp(1.875rem, 5vw, 2.75rem); letter-spacing: -.01em; }
-.cs__intro { font-size: 1.25rem; line-height: 1.5; }
-.cs__stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-2); }
-.cs__stats > div { display: flex; flex-direction: column; padding: var(--space-2); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); }
-.cs__stats dd { order: -1; font-size: 2rem; font-weight: 700; line-height: 1.1; color: var(--color-accent); }
-.cs__stats dt { font-size: .875rem; color: var(--color-muted); line-height: 1.3; margin-top: .25rem; }
-@media (max-width: 40rem) { .cs__stats { grid-template-columns: repeat(2, 1fr); } }
-.cs__toc p { font-size: .9375rem; color: var(--color-muted); line-height: 1.8; }
-.cs__toc a { color: var(--color-muted); text-decoration: none; }
-.cs__toc a:hover, .cs__toc a:focus-visible { color: var(--color-text); text-decoration: underline; text-decoration-thickness: 1px; }
-.cs__section { margin-top: var(--block-gap); padding-top: var(--space-3); border-top: 1px solid var(--color-border); }
-.cs__section > * + * { margin-top: var(--space-2); }
-.cs h2 { font-size: clamp(1.5rem, 3.5vw, 1.875rem); margin-bottom: var(--space-2); }
+/* Hero (reuses .hero, .eyebrow, .lead, .hero__figures) */
+.hero--sub { min-height: auto; }
+.hero--sub .hero__inner { grid-template-columns: minmax(0, 1fr); }
+.hero--sub h1 { max-width: 24ch; }
+.hero--sub .hero__figures { align-items: flex-start; margin-top: var(--space-4); }
+.hero--sub .hero__figures li { align-content: start; }
+.cs__back { margin-bottom: var(--space-3); font-size: .875rem; }
+.hero--sub .cs__back { order: -1; }
+.cs__back a { color: var(--color-muted); }
+.cs__back a:hover { color: var(--color-accent); }
+
+/* On this page: row of nav-style links; becomes a button below 48rem */
+.cs-toc__wrap { display: flex; justify-content: center; padding-block: var(--space-2) var(--space-3); }
+.cs-toc { position: relative; width: fit-content; max-width: 100%; border-block: 1px solid var(--color-border); }
+.cs-toc__list { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--space-3); }
+.cs-toc__list a, .cs-toc__btn {
+  display: inline-flex; align-items: center; min-height: 2.75rem;
+  color: var(--color-text); text-decoration: none; font-size: .875rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
+}
+.cs-toc__list a:hover { color: var(--color-accent); text-decoration: underline; }
+.cs-toc__btn { display: none; gap: .5rem; padding: 0 var(--space-1); font-family: inherit; background: none; border: 0; cursor: pointer; }
+.cs-toc__btn:hover { color: var(--color-accent); }
+.cs-toc__btn svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--dur) var(--ease); }
+.cs-toc.is-open .cs-toc__btn svg { transform: rotate(180deg); }
+@media (max-width: 47.99rem) {
+  .js .cs-toc__btn { display: inline-flex; }
+  .js .cs-toc__list {
+    display: none; position: absolute; top: 100%; left: 50%; z-index: 5; transform: translateX(-50%);
+    flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 0; width: max-content; max-width: calc(100vw - 2rem);
+    padding: .25rem var(--space-2); background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-sm);
+    box-shadow: 0 .75rem 1.5rem -1rem rgba(0, 0, 0, .35);
+  }
+  .js .cs-toc.is-open .cs-toc__list { display: flex; }
+  .js .cs-toc__list li + li { border-top: 1px solid var(--color-border); }
+}
+@media (prefers-reduced-motion: reduce) { .cs-toc__btn svg { transition: none; } }
+
+/* Section rhythm for loose paragraphs */
+.cs .section .wrap > * + * { margin-top: var(--space-2); }
 .cs h3 { font-size: var(--subhead-fs); margin-top: var(--space-3); }
 .cs p, .cs li { max-width: var(--measure); }
 .cs__decisions { counter-reset: d; display: grid; gap: var(--space-2); }
@@ -103,6 +124,3 @@
 
 .cs__line { display: block; }
 
-.cs__back { font-size: .875rem; }
-.cs__back a { color: var(--color-muted); }
-.cs__back a:hover { color: var(--color-accent); }
