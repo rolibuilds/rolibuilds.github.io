@@ -570,9 +570,12 @@
   if (!btn || !('IntersectionObserver' in window)) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var NS = 'http://www.w3.org/2000/svg', timer;
-  /* [class, segment length in % of the perimeter, opacity, stroke width]; every segment ends at the same head position */
-  var TAIL = [['beam-tail', 25, 0.12, 1.5], ['beam-tail', 16, 0.25, 1.5], ['beam-tail', 9, 0.45, 1.5]];
-  var CORE = ['beam-core', 6, 1, 1.5];
+  /* Streak shape, in % of the perimeter (pathLength = 100). Every segment ends at the same head position. */
+  var HEAD = 10;        /* white core, full opacity */
+  var TAIL_TOTAL = 45;  /* longest tail segment = whole fading tail */
+  /* [class, length %, opacity, stroke width]: five stacked tail segments, so the fade toward the back is smooth */
+  var TAIL = [['beam-tail', TAIL_TOTAL, 0.07, 1.5], ['beam-tail', 36, 0.10, 1.5], ['beam-tail', 27, 0.14, 1.5], ['beam-tail', 18, 0.20, 1.5], ['beam-tail', 10, 0.30, 1.5]];
+  var CORE = ['beam-core', HEAD, 1, 1.5];
   function stop() {
     clearTimeout(timer);
     var s = btn.querySelector('.beam-svg');
@@ -582,9 +585,10 @@
   function seg(parent, spec, w, h, r, width) {
     var rect = document.createElementNS(NS, 'rect');
     rect.setAttribute('class', 'beam-seg ' + spec[0]);
-    rect.setAttribute('x', 0); rect.setAttribute('y', 0);
-    rect.setAttribute('width', w); rect.setAttribute('height', h);
-    rect.setAttribute('rx', r); rect.setAttribute('ry', r);
+    /* path on the outer rim: the border box outset by 1px on every side */
+    rect.setAttribute('x', -1); rect.setAttribute('y', -1);
+    rect.setAttribute('width', w + 2); rect.setAttribute('height', h + 2);
+    rect.setAttribute('rx', r + 1); rect.setAttribute('ry', r + 1);
     rect.setAttribute('pathLength', '100');
     rect.setAttribute('stroke-width', width || spec[3]);
     rect.setAttribute('stroke-dasharray', spec[1] + ' ' + (100 - spec[1]));
@@ -614,7 +618,7 @@
     glow.setAttribute('class', 'beam-glow');
     glow.setAttribute('filter', 'url(#' + id + ')');
     glow.setAttribute('opacity', 0.55);
-    [TAIL[1], TAIL[2], CORE].forEach(function (s) { seg(glow, s, w, h, r, 5); });
+    [TAIL[2], TAIL[3], TAIL[4], CORE].forEach(function (s) { seg(glow, s, w, h, r, 5); });
     svg.appendChild(glow);
     TAIL.forEach(function (s) { seg(svg, s, w, h, r); });
     seg(svg, CORE, w, h, r);
