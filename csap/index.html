@@ -29,7 +29,7 @@
 <link rel="preload" href="/assets/fonts/InterVariable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/js/theme-init.js?v=20261124"></script>
 <link rel="stylesheet" href="/assets/css/styles.css?v=20261203d">
-<link rel="stylesheet" href="/assets/css/csap.css?v=20261203f">
+<link rel="stylesheet" href="/assets/css/csap.css?v=20261203d">
 <script src="/assets/js/main.js?v=20261125t" defer></script>
 </head>
 <body>
@@ -133,15 +133,16 @@
 </svg>
 </figure>
       <p>Funding follows one rule: Department capacity first, the Directorate envelope for the remainder. If both together can’t cover the request, submission is blocked.</p>
-      <figure class="dg dg--split" id="visual-split">
-<svg viewBox="0 0 360 130" role="img" aria-label="Illustrative example, fictional data: a request of HUF 800,000 is funded by Department 500,000 plus Directorate 300,000.">
-<text class="dg-text dg-text--strong" x="20" y="24">HUF 800,000 =</text>
-<rect class="dg-seg dg-seg--dep" x="20" y="38" width="200" height="52" rx="6"/>
-<rect class="dg-seg dg-seg--dir" x="220" y="38" width="120" height="52" rx="6"/>
-<text class="dg-text" text-anchor="middle"><tspan x="120" y="60">Department</tspan><tspan x="120" y="78" class="dg-num">500,000</tspan></text>
-<text class="dg-text" text-anchor="middle"><tspan x="280" y="60">Directorate</tspan><tspan x="280" y="78" class="dg-num">300,000</tspan></text>
-<text class="dg-small" x="20" y="116">Illustrative example · fictional data</text>
-</svg>
+      <figure class="split" id="visual-split" role="img" aria-label="Illustrative example, fictional data: a spending request of HUF 800,000 is funded by Department 500,000 and Directorate 300,000.">
+<p class="split__eyebrow">Illustrative example · Fictional data</p>
+<p class="split__title">A spending request of <span class="nowrap">HUF 800,000</span></p>
+<p class="split__figure">800,000 <span>HUF</span></p>
+<div class="split__bar"><span class="split__seg split__seg--dep" style="flex-grow:500"></span><span class="split__seg split__seg--dir" style="flex-grow:300"></span></div>
+<div class="split__legend">
+<p class="split__item split__item--dep"><span class="split__name"><i aria-hidden="true"></i>Department</span><strong>500,000</strong></p>
+<p class="split__item split__item--dir"><span class="split__name"><i aria-hidden="true"></i>Directorate</span><strong>300,000</strong></p>
+</div>
+<p class="split__note">Illustrative scenario, not actual company financial data.</p>
 </figure>
       <table class="cs-table">
         <thead><tr><th scope="col">Scenario</th><th scope="col">Example (fictional, HUF)</th><th scope="col">Result</th></tr></thead>
