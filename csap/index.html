@@ -90,11 +90,66 @@
 
     <section class="cs__section" id="how" aria-labelledby="how-t">
       <h2 id="how-t">How it works</h2>
-      <div id="diagram-lifecycle"></div>
+      <figure class="dg dg--life" id="diagram-lifecycle">
+<svg viewBox="0 0 360 560" role="img" aria-labelledby="dl-t dl-d">
+<title id="dl-t">Request lifecycle</title>
+<desc id="dl-d">A request moves from Draft to Submitted, then Pending Direct Manager Approval, then Pending Department Lead Approval, then Approved. Both approval stages can reject the request. Each approval stage can send a clarification back to the previous stage. A planned Completed state follows Approved.</desc>
+<defs><marker id="dg-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head" d="M0 0 10 5 0 10z"/></marker></defs>
+<rect class="dg-node" x="80" y="16" width="170" height="48" rx="8"/><text class="dg-text" text-anchor="middle"><tspan x="165" y="44.5">Draft</tspan></text>
+<rect class="dg-node" x="80" y="96" width="170" height="48" rx="8"/><text class="dg-text" text-anchor="middle"><tspan x="165" y="124.5">Submitted</tspan></text>
+<rect class="dg-node" x="80" y="176" width="170" height="48" rx="8"/><text class="dg-text" text-anchor="middle"><tspan x="165" y="197">Pending Direct Manager</tspan><tspan x="165" y="212">Approval</tspan></text>
+<rect class="dg-node" x="80" y="256" width="170" height="48" rx="8"/><text class="dg-text" text-anchor="middle"><tspan x="165" y="277">Pending Department Lead</tspan><tspan x="165" y="292">Approval</tspan></text>
+<rect class="dg-node" x="80" y="336" width="170" height="48" rx="8"/><text class="dg-text" text-anchor="middle"><tspan x="165" y="364.5">Approved</tspan></text>
+<rect class="dg-node dg-node--planned" x="80" y="416" width="170" height="48" rx="8"/><text class="dg-text" text-anchor="middle"><tspan x="165" y="444.5">Completed (planned)</tspan></text>
+<rect class="dg-node dg-node--end" x="280" y="216" width="70" height="48" rx="8"/><text class="dg-text" text-anchor="middle"><tspan x="315" y="244.5">Rejected</tspan></text>
+<g class="dg-line" marker-end="url(#dg-ah)">
+<path d="M165 64V94"/><path d="M165 144V174"/><path d="M165 224V254"/><path d="M165 304V334"/>
+</g>
+<path class="dg-line dg-line--planned" d="M165 384V414" marker-end="url(#dg-ah)"/>
+<g class="dg-line" marker-end="url(#dg-ah)"><path d="M250 200 280 228"/><path d="M250 280 280 252"/></g>
+<g class="dg-line dg-line--clar" marker-end="url(#dg-ah)">
+<path d="M80 210C26 210 26 112 78 112"/><path d="M80 290C26 290 26 192 78 192"/>
+</g>
+<text class="dg-small" x="302" y="196" text-anchor="middle">reject</text>
+<text class="dg-small" x="302" y="292" text-anchor="middle">reject</text>
+<g class="dg-legend">
+<path class="dg-line dg-line--clar" d="M20 500H64" marker-end="url(#dg-ah)"/><text class="dg-small" x="76" y="504">Clarification returns to previous stage</text>
+<path class="dg-line" d="M20 524H64" marker-end="url(#dg-ah)"/><text class="dg-small" x="76" y="528">Forward step or rejection</text>
+<rect class="dg-node dg-node--planned" x="20" y="540" width="44" height="12" rx="3"/><text class="dg-small" x="76" y="550">Planned, not yet built</text>
+</g>
+</svg>
+<figcaption>Text version: Draft, Submitted, Pending Direct Manager Approval, Pending Department Lead Approval, Approved. Either approval stage can reject (the request ends as Rejected) or send a clarification back to the previous stage. Completed is planned.</figcaption>
+</figure>
       <p>A request is submitted, converted to HUF if needed, and checked against the available budget. The amount is held while the request waits for approval. Final approval by the Department Lead is the commitment event: the hold becomes a budget reservation.</p>
-      <div id="diagram-hold-reservation"></div>
+      <figure class="dg dg--hold" id="diagram-hold-reservation">
+<svg viewBox="0 0 360 160" role="img" aria-labelledby="dh-t dh-d">
+<title id="dh-t">Hold and reservation timeline</title>
+<desc id="dh-d">Four steps in order: Submit, where the hold is created; Direct Manager approval; Department Lead approval; then the reservation is created and the hold released. The amount stays on hold from submission until final approval, when the hold becomes a reservation.</desc>
+<line class="dg-axis" x1="45" y1="30" x2="300" y2="30"/>
+<circle class="dg-dot" cx="45" cy="30" r="8"/><circle class="dg-dot" cx="125" cy="30" r="8"/><circle class="dg-dot" cx="212" cy="30" r="8"/>
+<circle class="dg-dot dg-dot--accent" cx="300" cy="30" r="10"/>
+<text class="dg-text" text-anchor="middle"><tspan x="45" y="58">Submit</tspan><tspan x="45" y="73">hold</tspan><tspan x="45" y="88">created</tspan></text>
+<text class="dg-text" text-anchor="middle"><tspan x="125" y="58">Direct</tspan><tspan x="125" y="73">Manager</tspan><tspan x="125" y="88">approval</tspan></text>
+<text class="dg-text" text-anchor="middle"><tspan x="212" y="58">Department</tspan><tspan x="212" y="73">Lead</tspan><tspan x="212" y="88">approval</tspan></text>
+<text class="dg-text dg-text--accent" text-anchor="middle"><tspan x="300" y="58">Reservation</tspan><tspan x="300" y="73">created, hold</tspan><tspan x="300" y="88">released</tspan></text>
+<rect class="dg-hold" x="45" y="112" width="255" height="16" rx="4"/>
+<text class="dg-small" x="172" y="124" text-anchor="middle">Amount held</text>
+<rect class="dg-resv" x="300" y="112" width="48" height="16" rx="4"/>
+<text class="dg-small" x="348" y="146" text-anchor="end">Reserved</text>
+</svg>
+<figcaption>Text version: the amount is held from submission, through both approvals. At final approval by the Department Lead, the hold becomes a budget reservation.</figcaption>
+</figure>
       <p>Funding follows one rule: Department capacity first, the Directorate envelope for the remainder. If both together can’t cover the request, submission is blocked.</p>
-      <div id="visual-split"></div>
+      <figure class="dg dg--split" id="visual-split">
+<svg viewBox="0 0 360 130" role="img" aria-label="Illustrative example, fictional data: a request of HUF 800,000 is funded by Department 500,000 plus Directorate 300,000.">
+<text class="dg-text dg-text--strong" x="20" y="24">HUF 800,000 =</text>
+<rect class="dg-seg dg-seg--dep" x="20" y="38" width="200" height="52" rx="6"/>
+<rect class="dg-seg dg-seg--dir" x="220" y="38" width="120" height="52" rx="6"/>
+<text class="dg-text" text-anchor="middle"><tspan x="120" y="60">Department</tspan><tspan x="120" y="78" class="dg-num">500,000</tspan></text>
+<text class="dg-text" text-anchor="middle"><tspan x="280" y="60">Directorate</tspan><tspan x="280" y="78" class="dg-num">300,000</tspan></text>
+<text class="dg-small" x="20" y="116">Illustrative example · fictional data</text>
+</svg>
+</figure>
       <table class="cs-table">
         <thead><tr><th scope="col">Scenario</th><th scope="col">Example (fictional, HUF)</th><th scope="col">Result</th></tr></thead>
         <tbody>
