@@ -915,6 +915,7 @@ a.contact-cta[href]:hover { color: var(--color-accent-hover); background: var(--
 .exp-rec .rec { height: auto; }
 .career .employers { margin-top: var(--space-5); }
 .csap__status { margin-top: var(--space-3); font-weight: 600; }
+.csap__cta { margin-top: var(--space-2); }
 
 /* Hero rework: body paragraph, open-to-opportunities block, role line */
 .hero__body { max-width: 40rem; margin: var(--space-2) 0 0; font-size: 1rem; line-height: 1.6; color: var(--color-muted); }
