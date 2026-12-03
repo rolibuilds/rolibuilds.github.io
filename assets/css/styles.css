@@ -996,16 +996,15 @@ a.contact-cta[href]:hover { color: var(--color-accent-hover); background: var(--
 
 
 /* ==========================================================================
-   Attention beam: one thin light streak travels once along the perimeter of the CSAP case-study button.
+   Attention beam: a thin white light with a faded tail and soft glow travels once along the outline of the CSAP case-study button.
    Scoped to [data-beam]. main.js adds .is-beaming and an inline SVG only while it plays, then removes both.
    ========================================================================== */
 @media (prefers-reduced-motion: no-preference) {
   [data-beam].is-beaming { position: relative; }
   [data-beam] > .beam-svg { position: absolute; top: 0; left: 0; overflow: visible; pointer-events: none; animation: beam-fade 4.5s linear 1 both; }
-  [data-beam] .beam-tail, [data-beam] .beam-head { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
-  [data-beam] .beam-tail { opacity: .35; stroke-dasharray: 22 78; animation: beam-run-tail 4.5s linear 1 both; }
-  [data-beam] .beam-head { stroke-dasharray: 8 92; animation: beam-run-head 4.5s linear 1 both; }
+  [data-beam] .beam-seg { fill: none; stroke-linecap: round; animation: beam-run 4.5s linear 1 both; }
+  [data-beam] .beam-core { stroke: #ffffff; }
+  [data-beam] .beam-tail { stroke: #d9dde3; }
 }
 @keyframes beam-fade { 0% { opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes beam-run-head { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -100; } }
-@keyframes beam-run-tail { from { stroke-dashoffset: 22; } to { stroke-dashoffset: -78; } }
+@keyframes beam-run { from { stroke-dashoffset: var(--from); } to { stroke-dashoffset: var(--to); } }

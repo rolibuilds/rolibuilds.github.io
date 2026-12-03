@@ -569,31 +569,55 @@
   var btn = document.querySelector('[data-beam]');
   if (!btn || !('IntersectionObserver' in window)) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var NS = 'http://www.w3.org/2000/svg', SW = 1.5, timer;
+  var NS = 'http://www.w3.org/2000/svg', timer;
+  /* [class, segment length in % of the perimeter, opacity, stroke width]; every segment ends at the same head position */
+  var TAIL = [['beam-tail', 25, 0.12, 1.5], ['beam-tail', 16, 0.25, 1.5], ['beam-tail', 9, 0.45, 1.5]];
+  var CORE = ['beam-core', 6, 1, 1.5];
   function stop() {
     clearTimeout(timer);
     var s = btn.querySelector('.beam-svg');
     if (s) btn.removeChild(s);
     btn.classList.remove('is-beaming');
   }
+  function seg(parent, spec, w, h, r, width) {
+    var rect = document.createElementNS(NS, 'rect');
+    rect.setAttribute('class', 'beam-seg ' + spec[0]);
+    rect.setAttribute('x', 0); rect.setAttribute('y', 0);
+    rect.setAttribute('width', w); rect.setAttribute('height', h);
+    rect.setAttribute('rx', r); rect.setAttribute('ry', r);
+    rect.setAttribute('pathLength', '100');
+    rect.setAttribute('stroke-width', width || spec[3]);
+    rect.setAttribute('stroke-dasharray', spec[1] + ' ' + (100 - spec[1]));
+    rect.setAttribute('opacity', spec[2]);
+    rect.style.setProperty('--from', spec[1]);
+    rect.style.setProperty('--to', spec[1] - 100);
+    parent.appendChild(rect);
+  }
   function play() {
-    var box = btn.getBoundingClientRect(), w = box.width, h = box.height, i = SW / 2;
-    var r = Math.max(0, parseFloat(getComputedStyle(btn).borderTopLeftRadius) - i) || 0;
+    var box = btn.getBoundingClientRect(), w = box.width, h = box.height;
+    var r = parseFloat(getComputedStyle(btn).borderTopLeftRadius) || 0;
+    var id = 'beam-blur-' + Date.now();
     var svg = document.createElementNS(NS, 'svg');
     svg.setAttribute('class', 'beam-svg');
     svg.setAttribute('aria-hidden', 'true');
     svg.setAttribute('focusable', 'false');
     svg.setAttribute('width', w); svg.setAttribute('height', h);
     svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
-    ['beam-tail', 'beam-head'].forEach(function (cls) {
-      var rect = document.createElementNS(NS, 'rect');
-      rect.setAttribute('class', cls);
-      rect.setAttribute('x', i); rect.setAttribute('y', i);
-      rect.setAttribute('width', w - SW); rect.setAttribute('height', h - SW);
-      rect.setAttribute('rx', r); rect.setAttribute('ry', r);
-      rect.setAttribute('pathLength', '100');
-      svg.appendChild(rect);
-    });
+    var defs = document.createElementNS(NS, 'defs');
+    var f = document.createElementNS(NS, 'filter');
+    f.setAttribute('id', id); f.setAttribute('filterUnits', 'userSpaceOnUse');
+    f.setAttribute('x', -24); f.setAttribute('y', -24); f.setAttribute('width', w + 48); f.setAttribute('height', h + 48);
+    var blur = document.createElementNS(NS, 'feGaussianBlur');
+    blur.setAttribute('stdDeviation', 3);
+    f.appendChild(blur); defs.appendChild(f); svg.appendChild(defs);
+    var glow = document.createElementNS(NS, 'g');
+    glow.setAttribute('class', 'beam-glow');
+    glow.setAttribute('filter', 'url(#' + id + ')');
+    glow.setAttribute('opacity', 0.55);
+    [TAIL[1], TAIL[2], CORE].forEach(function (s) { seg(glow, s, w, h, r, 5); });
+    svg.appendChild(glow);
+    TAIL.forEach(function (s) { seg(svg, s, w, h, r); });
+    seg(svg, CORE, w, h, r);
     btn.classList.add('is-beaming');
     btn.appendChild(svg);
     svg.addEventListener('animationend', function (e) { if (e.target === svg) stop(); });
