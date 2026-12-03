@@ -97,7 +97,6 @@
 .about-open__inner > .about-open__art { display: block; margin: 0; }
 .about-open__art.loop { width: min(100%, 20rem); justify-self: center; }
 .cs .about-open__inner:has(> .about-open__art) { align-items: start; }
-.cs-aside { max-width: none; }
 .loop svg { display: block; width: 100%; height: auto; }
 .lp-box { fill: var(--color-surface); stroke: var(--color-border-strong); stroke-width: 1.5; }
 .lp-box--accent { fill: var(--color-accent); stroke: var(--color-accent); }
