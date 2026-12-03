@@ -172,7 +172,7 @@
 .cs-head { max-width: none; }
 .cs-head p { max-width: none; margin-top: var(--space-2); }
 @media (min-width: 56rem) {
-  .cs-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-4); align-items: end; }
+  .cs-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-4); align-items: center; }
   .cs-head p { margin-top: 0; }
 }
 .cs .section .wrap > p[data-reveal] { max-width: none; }
