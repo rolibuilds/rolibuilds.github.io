@@ -562,3 +562,21 @@
     });
   })();
 })();
+
+/* Attention beam: plays once per page load on the CSAP case-study button when it first becomes visible (see [data-beam] in styles.css). */
+(function () {
+  'use strict';
+  var btn = document.querySelector('[data-beam]');
+  if (!btn || !('IntersectionObserver' in window) || !window.CSS || !CSS.registerProperty) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var timer;
+  function stop() { clearTimeout(timer); btn.classList.remove('is-beaming'); btn.removeEventListener('animationend', stop); }
+  var io = new IntersectionObserver(function (entries) {
+    if (!entries.some(function (e) { return e.isIntersecting; })) return;
+    io.disconnect();
+    btn.addEventListener('animationend', stop);
+    btn.classList.add('is-beaming');
+    timer = setTimeout(stop, 4500);
+  }, { threshold: 0.6 });
+  io.observe(btn);
+})();

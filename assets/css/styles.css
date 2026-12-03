@@ -994,3 +994,23 @@ a.contact-cta[href]:hover { color: var(--color-accent-hover); background: var(--
   .hero__photo { order: 2; margin-bottom: clamp(1.25rem, 3vh, 2rem); }
 }
 
+
+/* ==========================================================================
+   Attention beam: one thin light streak runs once around the CSAP case-study button.
+   Scoped to [data-beam]. Idle state has no extra styles; the ring exists only while .is-beaming is set by main.js.
+   ========================================================================== */
+@property --beam-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-beam].is-beaming { position: relative; isolation: isolate; }
+  [data-beam].is-beaming::before {
+    content: ""; position: absolute; inset: -1px; z-index: -1; box-sizing: border-box;
+    padding: 1.5px; border-radius: inherit; pointer-events: none;
+    --beam-color: light-dark(var(--color-accent), var(--color-text));
+    background: conic-gradient(from var(--beam-angle), transparent 0deg, transparent 318deg, var(--beam-color) 342deg, transparent 360deg);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    animation: beam-orbit 2s linear 2;
+  }
+}
+@keyframes beam-orbit { to { --beam-angle: 360deg; } }
