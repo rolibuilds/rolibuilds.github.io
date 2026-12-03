@@ -1,6 +1,6 @@
 /* CSAP case-study page. Loaded after styles.css; uses only its tokens. */
 .cs { padding-block: clamp(2rem, 6vw, 4rem) var(--section-y); }
-.cs__col { width: min(100% - 2 * var(--space-2), 46rem); margin-inline: auto; }
+.cs__col { width: min(100% - 2 * var(--space-2), var(--wrap)); margin-inline: auto; }
 .cs__col > * + *, .cs__hero > * + * { margin-top: 0; }
 .cs__hero > * + * { margin-top: var(--space-3); }
 .cs__status { color: var(--color-muted); font-size: .875rem; font-weight: 500; }
@@ -18,7 +18,7 @@
 .cs__section > * + * { margin-top: var(--space-2); }
 .cs h2 { font-size: clamp(1.5rem, 3.5vw, 1.875rem); margin-bottom: var(--space-2); }
 .cs h3 { font-size: var(--subhead-fs); margin-top: var(--space-3); }
-.cs p, .cs li { max-width: 68ch; }
+.cs p, .cs li { max-width: var(--measure); }
 .cs__decisions { counter-reset: d; display: grid; gap: var(--space-2); }
 .cs__decisions li { counter-increment: d; position: relative; padding-left: 2.25rem; }
 .cs__decisions li::before { content: counter(d); position: absolute; left: 0; top: .05em; width: 1.5rem; height: 1.5rem; display: grid; place-items: center; border: 1px solid var(--color-accent); border-radius: 50%; color: var(--color-accent); font-size: .8125rem; font-weight: 700; }
@@ -52,9 +52,9 @@
 
 /* Diagrams: inline SVG, theme tokens only */
 .dg { margin-block: var(--space-3); }
-.dg svg { display: block; width: 100%; height: auto; max-width: 22.5rem; margin-inline: auto; overflow: visible; }
-.dg--hold svg, .dg--split svg { max-width: 30rem; }
-.dg figcaption { margin-top: var(--space-1); font-size: .875rem; color: var(--color-muted); max-width: 68ch; }
+.dg svg { display: block; width: 100%; height: auto; max-width: 22.5rem; margin-inline: 0; overflow: visible; }
+.dg--hold svg, .dg--split svg { max-width: 40rem; }
+.dg figcaption { margin-top: var(--space-1); font-size: .875rem; color: var(--color-muted); max-width: var(--measure); }
 .dg-node { fill: var(--color-surface); stroke: var(--color-border-strong); stroke-width: 1.5; }
 .dg-node--end { fill: var(--color-surface-alt); }
 .dg-node--planned { fill: none; stroke-dasharray: 5 4; }
