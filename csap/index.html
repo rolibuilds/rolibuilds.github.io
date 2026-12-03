@@ -29,7 +29,7 @@
 <link rel="preload" href="/assets/fonts/InterVariable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/js/theme-init.js?v=20261124"></script>
 <link rel="stylesheet" href="/assets/css/styles.css?v=20261203d">
-<link rel="stylesheet" href="/assets/css/csap.css?v=20261204m">
+<link rel="stylesheet" href="/assets/css/csap.css?v=20261204n">
 <script src="/assets/js/main.js?v=20261125t" defer></script>
 <script src="/assets/js/csap-toc.js?v=20261204a" defer></script>
 </head>
@@ -301,8 +301,16 @@
       <div class="section__head" data-reveal><h2 id="technical-t">Technical details</h2></div>
       <div class="cs-stack">
         <details class="card cs-details" data-reveal>
+          <summary>Data model (12 custom tables)</summary>
+          <ul class="proof-points"><li>Approval</li><li>Budget Allocation</li><li>Budget Category</li><li>Budget Reservation</li><li>Cost Center</li><li>Department</li><li>Directorate</li><li>Employee</li><li>Financial Period</li><li>FX Rate</li><li>Request</li><li>Request Type</li></ul>
+        </details>
+        <details class="card cs-details" data-reveal>
           <summary>Cloud flows (12)</summary>
           <ul class="proof-points"><li>Submit Request</li><li>Start Request Approval</li><li>Approve Approval</li><li>Approve Approval from App</li><li>Process Approval Decision</li><li>Process DL Final Approval</li><li>Reject Approval from App</li><li>Process Approval Rejection</li><li>Request Clarification from App</li><li>Process Clarification Request</li><li>Submit Clarification Response from App</li><li>Process Clarification Response</li></ul>
+        </details>
+        <details class="card cs-details" data-reveal>
+          <summary>User interface (test build)</summary>
+          <ul class="proof-points"><li>1 canvas app: Request and approval page</li><li>2 custom pages: Approval financial context side pane; Clarification response side pane</li></ul>
         </details>
         <details class="card cs-details" data-reveal>
           <summary>Exchange-rate maintenance</summary>
