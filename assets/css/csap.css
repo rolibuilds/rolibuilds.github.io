@@ -124,3 +124,15 @@
 
 .cs__line { display: block; }
 
+
+/* Why I built it: loop graphic in the .about-open__inner split (shown on mobile too, below the text) */
+.about-open__inner > .about-open__art { display: block; width: min(100%, 20rem); margin: 0; justify-self: center; }
+.loop svg { display: block; width: 100%; height: auto; }
+.lp-box { fill: var(--color-surface); stroke: var(--color-border-strong); stroke-width: 1.5; }
+.lp-box--accent { fill: var(--color-accent); stroke: var(--color-accent); }
+.lp-text { fill: var(--color-text); font: 600 15px var(--font-sans); }
+.lp-text--accent { fill: var(--color-on-accent); }
+.lp-small { fill: var(--color-muted); font: 500 14px var(--font-sans); letter-spacing: .08em; text-transform: uppercase; }
+.lp-line { fill: none; stroke: var(--color-muted); stroke-width: 2; }
+.lp-line--loop { stroke-dasharray: 5 4; }
+.lp-head { fill: var(--color-muted); }
