@@ -7,8 +7,8 @@
 .cs h1 { font-size: clamp(1.875rem, 5vw, 2.75rem); letter-spacing: -.01em; }
 .cs__intro { font-size: 1.25rem; line-height: 1.5; }
 .cs__stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-2); }
-.cs__stats > div { display: flex; flex-direction: column-reverse; padding: var(--space-2); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); }
-.cs__stats dd { font-size: 2rem; font-weight: 700; line-height: 1.1; color: var(--color-accent); }
+.cs__stats > div { display: flex; flex-direction: column; padding: var(--space-2); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); }
+.cs__stats dd { order: -1; font-size: 2rem; font-weight: 700; line-height: 1.1; color: var(--color-accent); }
 .cs__stats dt { font-size: .875rem; color: var(--color-muted); line-height: 1.3; margin-top: .25rem; }
 @media (max-width: 40rem) { .cs__stats { grid-template-columns: repeat(2, 1fr); } }
 .cs__toc ul { display: flex; flex-wrap: wrap; gap: .25rem .5rem; }
