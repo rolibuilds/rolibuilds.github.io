@@ -192,6 +192,7 @@ a:hover { color: var(--color-accent-hover); text-decoration-thickness: 2px; }
   .nav-list { flex-wrap: nowrap; justify-content: space-between; gap: 0 .5rem; }
   .nav-list a { font-size: .75rem; letter-spacing: .05em; }
   .nav-list .lang-switch { padding-inline: .5rem; }
+  .no-js .nav-list { flex-wrap: wrap; justify-content: flex-start; gap: 0 var(--space-2); }
   .theme-toggle { width: 2.5rem; }
 }
 /* Header with collapsible navigation (en markup: .has-menu). Inline from 64rem; below that, JS users get a hamburger and a dropdown panel. Without JS the inline list remains. */
