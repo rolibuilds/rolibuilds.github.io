@@ -29,7 +29,7 @@
 <link rel="preload" href="/assets/fonts/InterVariable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/js/theme-init.js?v=20261124"></script>
 <link rel="stylesheet" href="/assets/css/styles.css?v=20261203d">
-<link rel="stylesheet" href="/assets/css/csap.css?v=20261204s">
+<link rel="stylesheet" href="/assets/css/csap.css?v=20261204t">
 <script src="/assets/js/main.js?v=20261125t" defer></script>
 <script src="/assets/js/csap-toc.js?v=20261204a" defer></script>
 </head>
@@ -154,23 +154,30 @@
 </svg>
         </div>
         <div class="dg__wide">
-<p class="sr-only" id="dlw-d">A request moves from Draft to Submitted, then Pending Direct Manager Approval, then Pending Department Lead Approval, then Approved. Both approval stages can reject the request, which ends as Rejected. Each approval stage can send a clarification back to the previous stage. A planned Completed state follows Approved.</p>
-<svg viewBox="0 0 1100 440" role="img" aria-label="Request lifecycle state diagram" aria-describedby="dlw-d">
-<defs><marker id="dgw-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="dg-head" d="M0 0 10 5 0 10z"/></marker></defs>
-<rect class="dg-node" x="15" y="150" width="170" height="64" rx="10"/><text class="dgw-text" text-anchor="middle"><tspan x="100" y="187.5">Draft</tspan></text>
-<rect class="dg-node" x="240" y="150" width="170" height="64" rx="10"/><text class="dgw-text" text-anchor="middle"><tspan x="325" y="187.5">Submitted</tspan></text>
-<rect class="dg-node" x="465" y="150" width="170" height="64" rx="10"/><text class="dgw-text" text-anchor="middle"><tspan x="550" y="177.5">Pending Direct</tspan><tspan x="550" y="197.5">Manager Approval</tspan></text>
-<rect class="dg-node" x="690" y="150" width="170" height="64" rx="10"/><text class="dgw-text" text-anchor="middle"><tspan x="775" y="177.5">Pending Department</tspan><tspan x="775" y="197.5">Lead Approval</tspan></text>
-<rect class="dg-node dg-node--accent" x="915" y="150" width="170" height="64" rx="10"/><text class="dgw-text dgw-text--on" text-anchor="middle"><tspan x="1000" y="187.5">Approved</tspan></text>
-<rect class="dg-node dg-node--end" x="587" y="290" width="150" height="56" rx="10"/><text class="dgw-text" text-anchor="middle"><tspan x="662" y="323.5">Rejected</tspan></text>
-<rect class="dg-node dg-node--planned" x="915" y="290" width="170" height="56" rx="10"/><text class="dgw-text" text-anchor="middle"><tspan x="1000" y="323.5">Completed (planned)</tspan></text>
-<g class="dg-line" marker-end="url(#dgw-ah)"><path d="M189 182H236"/><path d="M414 182H461"/><path d="M639 182H686"/><path d="M864 182H911"/><path d="M560 214 610 286"/><path d="M765 214 714 286"/></g>
-<path class="dg-line dg-line--planned" d="M1000 214V286" marker-end="url(#dgw-ah)"/>
-<g class="dg-line dg-line--clar" marker-end="url(#dgw-ah)"><path d="M520 150C520 66 355 66 355 146"/><path d="M745 150C745 66 580 66 580 146"/></g>
-<text class="dgw-small" x="437" y="84" text-anchor="middle">clarification</text><text class="dgw-small" x="662" y="84" text-anchor="middle">clarification</text>
-<g transform="translate(59 0)"><path class="dg-line" d="M15 410H60" marker-end="url(#dgw-ah)"/><text class="dgw-small" x="72" y="415" text-anchor="start">Forward step or rejection</text>
-<path class="dg-line dg-line--clar" d="M340 410H385" marker-end="url(#dgw-ah)"/><text class="dgw-small" x="397" y="415" text-anchor="start">Clarification returns to previous stage</text>
-<rect class="dg-node dg-node--planned" x="770" y="399" width="44" height="22" rx="4"/><text class="dgw-small" x="826" y="415" text-anchor="start">Planned, not yet built</text></g>
+<p class="sr-only" id="sw-d">Two lanes. The Request process lane shows where the request stands: Draft, Submitted, Pending Direct Manager Approval, Pending Department Lead Approval, then Approved. Both approval stages can reject the request, which ends as Rejected. Each approval stage can send a clarification back to the previous stage. A planned Completed state follows Approved. The Budget process lane shows what happens to the budget: there is no hold at Draft. The hold is created at Submitted and stays through both approvals. At final approval the reservation is created and the hold released. If the request is rejected, the hold is released and no reservation is made.</p>
+<svg viewBox="0 0 1100 702" role="img" aria-label="Swimlane diagram: the Request process lane shows the request stages from Draft to Approved, with rejection, clarification and a planned Completed state; the Budget process lane shows the amount held from Submitted until final approval, when the reservation is created and the hold released." aria-describedby="sw-d">
+<defs><marker id="sw-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="dg-head" d="M0 0 10 5 0 10z"/></marker></defs>
+<rect class="sw-lane" x="1" y="1" width="1098" height="407" rx="16"/>
+<text class="sw-title" x="28" y="40">Request process</text><text class="sw-sub" x="28" y="62">Where the request stands</text>
+<rect class="dg-node" x="48.4" y="140" width="168" height="72" rx="10"/><text class="dgw-text" x="132.4" y="182" text-anchor="middle">Draft</text>
+<rect class="dg-node" x="257.2" y="140" width="168" height="72" rx="10"/><text class="dgw-text" x="341.2" y="182" text-anchor="middle">Submitted</text>
+<rect class="dg-node" x="466" y="140" width="168" height="72" rx="10"/><text class="dgw-text" text-anchor="middle"><tspan x="550" y="170">Pending Direct</tspan><tspan x="550" y="190">Manager Approval</tspan></text>
+<rect class="dg-node" x="674.8" y="140" width="168" height="72" rx="10"/><text class="dgw-text" text-anchor="middle"><tspan x="758.8" y="170">Pending Department</tspan><tspan x="758.8" y="190">Lead Approval</tspan></text>
+<rect class="dg-node dg-node--accent" x="883.6" y="140" width="168" height="72" rx="10"/><text class="dgw-text dgw-text--on" x="967.6" y="182" text-anchor="middle">Approved</text>
+<g class="dg-line" marker-end="url(#sw-ah)"><path d="M220 176H253"/><path d="M429 176H462"/><path d="M638 176H671"/><path d="M847 176H880"/><path d="M572 216 622 268"/><path d="M737 216 688 268"/></g>
+<g class="dg-line dg-line--clar" marker-end="url(#sw-ah)"><path d="M520 140C520 70 355 70 355 136"/><path d="M729 140C729 70 564 70 564 136"/></g>
+<rect class="dg-node dg-node--end" x="579.4" y="272" width="150" height="64" rx="10"/><text class="dgw-text" x="654.4" y="310" text-anchor="middle">Rejected</text>
+<rect class="dg-node dg-node--planned" x="875.6" y="272" width="184" height="64" rx="10"/><text class="dgw-text" x="967.6" y="310" text-anchor="middle">Completed (planned)</text>
+<path class="dg-line dg-line--planned" d="M967.6 216V268" marker-end="url(#sw-ah)"/>
+<g id="sw-legend" transform="translate(128.1 0)"><path class="dg-line" d="M0 374H44" marker-end="url(#sw-ah)"/><text class="sw-muted" x="56" y="379">Forward step or rejection</text><path class="dg-line dg-line--clar" d="M271 374H315" marker-end="url(#sw-ah)"/><text class="sw-muted" x="327" y="379">Clarification returns to previous stage</text><rect class="dg-node dg-node--planned" x="637" y="365" width="44" height="18" rx="4"/><text class="sw-muted" x="693" y="379">Planned, not yet built</text></g>
+<rect class="sw-lane" x="1" y="437" width="1098" height="263" rx="16"/>
+<text class="sw-title" x="28" y="476">Budget process</text><text class="sw-sub" x="28" y="498">What happens to the budget</text>
+<text class="sw-muted" x="132.4" y="596" text-anchor="middle">No hold yet</text>
+<rect class="sw-bar" x="257.2" y="574" width="585.6" height="32" rx="16"/><text class="sw-label" x="550" y="595" text-anchor="middle">Amount held</text>
+<path class="dg-line" d="M848 590H949" marker-end="url(#sw-ah)"/><circle class="dg-dot dg-dot--accent" cx="967.6" cy="590" r="12"/>
+<text class="sw-label" x="341.2" y="654" text-anchor="middle">Hold created</text>
+<text class="sw-label" text-anchor="middle"><tspan x="654.4" y="654">If rejected: hold released,</tspan><tspan x="654.4" y="676">no reservation</tspan></text>
+<text class="sw-label" text-anchor="middle"><tspan x="967.6" y="654">Reservation created,</tspan><tspan x="967.6" y="676">hold released</tspan></text>
 </svg>
         </div>
       </figure>
@@ -189,21 +196,6 @@
 <text class="dg-small" x="162.5" y="124" text-anchor="middle">Amount held</text>
 <rect class="dg-resv" x="290" y="112" width="20" height="16" rx="8"/>
 <text class="dg-small" x="300" y="146" text-anchor="middle">Amount reserved</text>
-</svg>
-        </div>
-        <div class="dg__wide">
-<svg viewBox="0 0 1100 190" role="img" aria-label="Hold and reservation timeline: the hold is created at submit and stays through Direct Manager approval and Department Lead approval; at final approval the reservation is created and the hold released.">
-<line class="dg-axis" x1="100" y1="30" x2="1000" y2="30"/>
-<circle class="dg-dot" cx="100" cy="30" r="10"/><circle class="dg-dot" cx="400" cy="30" r="10"/><circle class="dg-dot" cx="700" cy="30" r="10"/>
-<circle class="dg-dot dg-dot--accent" cx="1000" cy="30" r="12"/>
-<text class="dgw-text" text-anchor="middle"><tspan x="100" y="72">Submit</tspan><tspan x="100" y="94">hold created</tspan></text>
-<text class="dgw-text" text-anchor="middle"><tspan x="400" y="72">Direct Manager</tspan><tspan x="400" y="94">approval</tspan></text>
-<text class="dgw-text" text-anchor="middle"><tspan x="700" y="72">Department Lead</tspan><tspan x="700" y="94">approval</tspan></text>
-<text class="dgw-text dgw-text--strong" text-anchor="middle"><tspan x="1000" y="72">Reservation created,</tspan><tspan x="1000" y="94">hold released</tspan></text>
-<rect class="dg-hold" x="90" y="122" width="896" height="22" rx="11"/>
-<text class="dgw-small" x="538" y="138" text-anchor="middle">Amount held</text>
-<rect class="dg-resv" x="988" y="122" width="24" height="22" rx="11"/>
-<text class="dgw-small" x="1000" y="172" text-anchor="middle">Amount reserved</text>
 </svg>
         </div>
       </figure>
