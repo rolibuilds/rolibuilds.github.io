@@ -29,9 +29,9 @@
 <link rel="preload" href="/assets/fonts/InterVariable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/js/theme-init.js?v=20261124"></script>
 <link rel="stylesheet" href="/assets/css/styles.css?v=20261203d">
-<link rel="stylesheet" href="/assets/css/csap.css?v=20261204e">
+<link rel="stylesheet" href="/assets/css/csap.css?v=20261204f">
 <script src="/assets/js/main.js?v=20261125t" defer></script>
-<script src="/assets/js/csap-toc.js?v=20261203b" defer></script>
+<script src="/assets/js/csap-toc.js?v=20261204a" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -51,6 +51,16 @@
 </header>
 <main id="main" class="cs">
 
+  <nav class="cs-toc" aria-label="On this page">
+    <div class="cs-toc__inner wrap">
+      <button type="button" class="cs-toc__btn" aria-expanded="false" aria-controls="cs-toc-list">On this page<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button>
+      <ul class="cs-toc__list" id="cs-toc-list">
+        <li><a href="#why">Why</a></li><li><a href="#status">Status</a></li><li><a href="#how">How it works</a></li><li><a href="#decisions">Decisions</a></li><li><a href="#controls">Controls</a></li><li><a href="#build">Testing</a></li>
+      </ul>
+    </div>
+  </nav>
+
+
   <section class="hero hero--sub" aria-labelledby="hero-title">
     <div class="wrap hero__inner">
       <div class="hero__main">
@@ -68,17 +78,7 @@
     </div>
   </section>
 
-  <div class="cs-toc__sentinel" aria-hidden="true"></div>
-  <nav class="cs-toc wrap" aria-label="On this page">
-    <div class="cs-toc__inner">
-      <button type="button" class="cs-toc__btn" aria-expanded="false" aria-controls="cs-toc-list">On this page<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button>
-      <ul class="cs-toc__list" id="cs-toc-list">
-        <li><a href="#why">Why</a></li><li><a href="#status">Status</a></li><li><a href="#how">How it works</a></li><li><a href="#decisions">Decisions</a></li><li><a href="#controls">Controls</a></li><li><a href="#build">Testing</a></li>
-      </ul>
-    </div>
-  </nav>
-
-<section class="section" id="why" aria-labelledby="why-t">
+  <section class="section" id="why" aria-labelledby="why-t">
     <div class="wrap">
       <div class="section__head" data-reveal><h2 id="why-t">Why I built it</h2></div>
       <div class="about-open__inner">
