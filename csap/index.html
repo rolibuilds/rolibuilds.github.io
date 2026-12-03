@@ -277,42 +277,48 @@
     <section class="section section--tint" id="build" aria-labelledby="build-t">
     <div class="wrap">
       <div class="section__head" data-reveal><h2 id="build-t">How I built and tested it</h2></div>
-      <p>I came up with the idea of CSAP and started from the business needs: requirements, financial rules, process design and scope. Microsoft Copilot proposed the technical design, documented it and guided me through the implementation, which I built and tested step by step in Power Platform. I reviewed its proposals, rejected what didn’t fit the scope and checked that the controls hold in the automation itself, not only in the interface. The business logic, validation criteria and decisions stayed mine.</p>
-      <p>I ran 60+ test requests during development. They are consolidated into a regression set of 25 scenarios covering submission, all three funding cases, approval, rejection, clarification, recovery after a forced failure and a smoke test after cleanup. All 25 pass in the current build.</p>
-      <h3>Three things the tests caught</h3>
-      <ul class="cs__list">
-        <li><strong>Rejected requests kept consuming budget.</strong> Rejecting closed the request but did not release its holds. Fixed, and rejection retested at both stages.</li>
-        <li><strong>Available budget went up again after final approval.</strong> The hold had been replaced by a reservation that the availability formula did not count. Commitments now reduce capacity in both the approval view and the submission check.</li>
-        <li><strong>A failed reservation still reported success.</strong> An obsolete success path was left reachable. I removed it and kept only the guarded one.</li>
+      <div class="about-open__inner">
+        <div class="about-open__text prose" data-reveal>
+          <p>I came up with the idea of CSAP and started from the business needs: requirements, financial rules, process design and scope. Microsoft Copilot proposed the technical design, documented it and guided me through the implementation, which I built and tested step by step in Power Platform. I reviewed its proposals, rejected what didn’t fit the scope and checked that the controls hold in the automation itself, not only in the interface. The business logic, validation criteria and decisions stayed mine.</p>
+        </div>
+        <div class="about-open__art cs-aside prose" data-reveal>
+          <p>I ran 60+ test requests during development. They are consolidated into a regression set of 25 scenarios covering submission, all three funding cases, approval, rejection, clarification, recovery after a forced failure and a smoke test after cleanup. All 25 pass in the current build.</p>
+        </div>
+      </div>
+      <h3 class="subhead" data-reveal>Three things the tests caught</h3>
+      <ul class="card-grid card-grid--3">
+          <li data-reveal><article class="card"><h3 class="card__title">Rejected requests kept consuming budget.</h3><p>Rejecting closed the request but did not release its holds. Fixed, and rejection retested at both stages.</p></article></li>
+          <li data-reveal><article class="card"><h3 class="card__title">Available budget went up again after final approval.</h3><p>The hold had been replaced by a reservation that the availability formula did not count. Commitments now reduce capacity in both the approval view and the submission check.</p></article></li>
+          <li data-reveal><article class="card"><h3 class="card__title">A failed reservation still reported success.</h3><p>An obsolete success path was left reachable. I removed it and kept only the guarded one.</p></article></li>
       </ul>
-      <p>The lesson: “the flow checker passed” proves little. Each of these looked correct in the designer and was wrong in what it meant for the budget.</p>
-      <figure class="cs__video">
+      <p class="hero__target" data-reveal>The lesson: “the flow checker passed” proves little. Each of these looked correct in the designer and was wrong in what it meant for the budget.</p>
+      <div class="card cs-video" data-reveal>
         <video controls muted preload="metadata" playsinline width="1920" height="1080" poster="/assets/video/csap-demo-poster.png" aria-label="CSAP demo video with fictional data"><source src="/assets/video/csap-demo.mp4" type="video/mp4"></video>
-        <figcaption>Demo with fictional data.</figcaption>
-      </figure>
+        <p class="stage__caption">Demo with fictional data.</p>
+      </div>
     </div>
   </section>
 
-    <section class="section" id="limits" aria-labelledby="limits-t">
+  <section class="section" id="limits" aria-labelledby="limits-t">
     <div class="wrap">
       <div class="section__head" data-reveal><h2 id="limits-t">Limits</h2></div>
-      <p>Not yet built: see “<a href="#status">Where it stands</a>”. Exchange rates are maintained semi-manually from the central bank’s published file.</p>
+      <p class="prose" data-reveal>Not yet built: see “<a href="#status">Where it stands</a>”. Exchange rates are maintained semi-manually from the central bank’s published file.</p>
     </div>
   </section>
 
-    <section class="section" id="technical" aria-labelledby="technical-t">
+  <section class="section" id="technical" aria-labelledby="technical-t">
     <div class="wrap">
       <div class="section__head" data-reveal><h2 id="technical-t">Technical details</h2></div>
-      <details class="cs__details">
-        <summary>Cloud flows (12)</summary>
-        <ul class="cs__list cs__list--plain">
-          <li>Submit Request</li><li>Start Request Approval</li><li>Approve Approval</li><li>Approve Approval from App</li><li>Process Approval Decision</li><li>Process DL Final Approval</li><li>Reject Approval from App</li><li>Process Approval Rejection</li><li>Request Clarification from App</li><li>Process Clarification Request</li><li>Submit Clarification Response from App</li><li>Process Clarification Response</li>
-        </ul>
-      </details>
-      <details class="cs__details">
-        <summary>Exchange-rate maintenance</summary>
-        <p>Five currencies, HUF base, EUR/USD/GBP/CHF from historical central-bank rates, maintained with an Excel VBA utility that produces a macro-free XLSX which is imported into Dataverse.</p>
-      </details>
+      <div class="cs-stack">
+        <details class="card cs-details" data-reveal>
+          <summary>Cloud flows (12)</summary>
+          <ul class="proof-points"><li>Submit Request</li><li>Start Request Approval</li><li>Approve Approval</li><li>Approve Approval from App</li><li>Process Approval Decision</li><li>Process DL Final Approval</li><li>Reject Approval from App</li><li>Process Approval Rejection</li><li>Request Clarification from App</li><li>Process Clarification Request</li><li>Submit Clarification Response from App</li><li>Process Clarification Response</li></ul>
+        </details>
+        <details class="card cs-details" data-reveal>
+          <summary>Exchange-rate maintenance</summary>
+          <p>Five currencies, HUF base, EUR/USD/GBP/CHF from historical central-bank rates, maintained with an Excel VBA utility that produces a macro-free XLSX which is imported into Dataverse.</p>
+        </details>
+      </div>
     </div>
   </section>
 
