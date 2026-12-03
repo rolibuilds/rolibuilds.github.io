@@ -15,30 +15,26 @@
 .cs__back a { color: var(--color-muted); }
 .cs__back a:hover { color: var(--color-accent); }
 
-/* On this page bar: a container-width nav right after the hero; sticky below the site header from 48rem (JS only) */
+/* On this page bar: full-bleed strip directly under the site header; sticky from 48rem (JS only), one appearance */
 :root { --cs-bar-h: 3rem; }
-.cs-toc__sentinel { height: 1px; margin-bottom: -1px; }
 .cs-toc {
   --cs-toc-fill: color-mix(in srgb, var(--color-accent) 12%, var(--color-bg));
   box-sizing: border-box; display: flex; align-items: center; justify-content: center; min-height: var(--cs-bar-h);
-  border-bottom: 1px solid transparent; transition: background-color .15s var(--ease), border-color .15s var(--ease);
+  background: var(--color-bg); border-bottom: 1px solid var(--color-border);
 }
 @media (min-width: 48rem) { .js .cs-toc { position: sticky; top: var(--header-h); z-index: 40; } }
-.cs-toc__inner { position: relative; width: fit-content; max-width: 100%; border-block: 1px solid var(--color-border); transition: border-color .15s var(--ease); }
+.cs-toc__inner { position: relative; display: flex; justify-content: center; }
 .cs-toc__list { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--space-1); }
 .cs-toc__list a, .cs-toc__btn {
   display: inline-flex; align-items: center; min-height: 2.25rem; padding: 0 .75rem; border-radius: var(--radius-sm);
   color: var(--color-text); text-decoration: none; font-size: .875rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
 }
 .cs-toc__list a:focus-visible, .cs-toc__btn:focus-visible { outline-offset: 2px; }
-.cs-toc__list a[aria-current="true"] { background: var(--cs-toc-fill); }
+.cs-toc__list a:focus-visible { background: var(--cs-toc-fill); }
 @media (hover: hover) { .cs-toc__list a:hover, .cs-toc__btn:hover { background: var(--cs-toc-fill); } }
 .cs-toc__btn { display: none; gap: .5rem; font-family: inherit; background: none; border: 0; cursor: pointer; }
 .cs-toc__btn svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--dur) var(--ease); }
 .cs-toc.is-open .cs-toc__btn svg { transform: rotate(180deg); }
-.cs-toc.is-stuck { background: var(--color-bg); border-bottom-color: var(--color-border); }
-.cs-toc.is-stuck .cs-toc__inner { width: 100%; border-block-color: transparent; }
-.cs-toc.is-stuck .cs-toc__list { justify-content: space-between; padding-inline: var(--space-2); }
 @media (min-width: 48rem) { .js .cs .section { scroll-margin-top: var(--cs-bar-h); } }
 @media (max-width: 47.99rem) {
   .js .cs-toc__btn { display: inline-flex; }
@@ -51,7 +47,7 @@
   .js .cs-toc.is-open .cs-toc__list { display: flex; }
   .js .cs-toc__list li + li { border-top: 1px solid var(--color-border); }
 }
-@media (prefers-reduced-motion: reduce) { .cs-toc, .cs-toc__inner, .cs-toc__btn svg { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .cs-toc__btn svg { transition: none; } }
 
 /* Section rhythm for loose paragraphs */
 .cs .section .wrap > * + * { margin-top: var(--space-2); }
