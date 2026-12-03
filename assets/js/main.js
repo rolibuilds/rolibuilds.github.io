@@ -567,16 +567,42 @@
 (function () {
   'use strict';
   var btn = document.querySelector('[data-beam]');
-  if (!btn || !('IntersectionObserver' in window) || !window.CSS || !CSS.registerProperty) return;
+  if (!btn || !('IntersectionObserver' in window)) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var timer;
-  function stop() { clearTimeout(timer); btn.classList.remove('is-beaming'); btn.removeEventListener('animationend', stop); }
+  var NS = 'http://www.w3.org/2000/svg', SW = 1.5, timer;
+  function stop() {
+    clearTimeout(timer);
+    var s = btn.querySelector('.beam-svg');
+    if (s) btn.removeChild(s);
+    btn.classList.remove('is-beaming');
+  }
+  function play() {
+    var box = btn.getBoundingClientRect(), w = box.width, h = box.height, i = SW / 2;
+    var r = Math.max(0, parseFloat(getComputedStyle(btn).borderTopLeftRadius) - i) || 0;
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'beam-svg');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    svg.setAttribute('width', w); svg.setAttribute('height', h);
+    svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+    ['beam-tail', 'beam-head'].forEach(function (cls) {
+      var rect = document.createElementNS(NS, 'rect');
+      rect.setAttribute('class', cls);
+      rect.setAttribute('x', i); rect.setAttribute('y', i);
+      rect.setAttribute('width', w - SW); rect.setAttribute('height', h - SW);
+      rect.setAttribute('rx', r); rect.setAttribute('ry', r);
+      rect.setAttribute('pathLength', '100');
+      svg.appendChild(rect);
+    });
+    btn.classList.add('is-beaming');
+    btn.appendChild(svg);
+    svg.addEventListener('animationend', function (e) { if (e.target === svg) stop(); });
+    timer = setTimeout(stop, 5000);
+  }
   var io = new IntersectionObserver(function (entries) {
     if (!entries.some(function (e) { return e.isIntersecting; })) return;
     io.disconnect();
-    btn.addEventListener('animationend', stop);
-    btn.classList.add('is-beaming');
-    timer = setTimeout(stop, 4500);
+    play();
   }, { threshold: 0.6 });
   io.observe(btn);
 })();
