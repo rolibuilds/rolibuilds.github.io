@@ -29,7 +29,7 @@
 <link rel="preload" href="/assets/fonts/InterVariable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/js/theme-init.js?v=20261124"></script>
 <link rel="stylesheet" href="/assets/css/styles.css?v=20261203d">
-<link rel="stylesheet" href="/assets/css/csap.css?v=20261203e">
+<link rel="stylesheet" href="/assets/css/csap.css?v=20261203f">
 <script src="/assets/js/main.js?v=20261125t" defer></script>
 </head>
 <body>
@@ -118,7 +118,7 @@
 </figure>
       <p>A request is submitted, converted to HUF if needed, and checked against the available budget. The amount is held while the request waits for approval. Final approval by the Department Lead is the commitment event: the hold becomes a budget reservation.</p>
       <figure class="dg dg--hold" id="diagram-hold-reservation">
-<svg viewBox="0 0 360 160" role="img" aria-label="Hold and reservation timeline: the hold is created at submit and stays through Direct Manager approval and Department Lead approval; at final approval the reservation is created and the hold released.">
+<svg viewBox="0 0 360 156" role="img" aria-label="Hold and reservation timeline: the hold is created at submit and stays through Direct Manager approval and Department Lead approval; at final approval the reservation is created and the hold released.">
 <line class="dg-axis" x1="45" y1="30" x2="300" y2="30"/>
 <circle class="dg-dot" cx="45" cy="30" r="8"/><circle class="dg-dot" cx="125" cy="30" r="8"/><circle class="dg-dot" cx="212" cy="30" r="8"/>
 <circle class="dg-dot dg-dot--accent" cx="300" cy="30" r="10"/>
@@ -126,10 +126,10 @@
 <text class="dg-text" text-anchor="middle"><tspan x="125" y="58">Direct</tspan><tspan x="125" y="73">Manager</tspan><tspan x="125" y="88">approval</tspan></text>
 <text class="dg-text" text-anchor="middle"><tspan x="212" y="58">Department</tspan><tspan x="212" y="73">Lead</tspan><tspan x="212" y="88">approval</tspan></text>
 <text class="dg-text dg-text--accent" text-anchor="middle"><tspan x="300" y="58">Reservation</tspan><tspan x="300" y="73">created, hold</tspan><tspan x="300" y="88">released</tspan></text>
-<rect class="dg-hold" x="45" y="112" width="255" height="16" rx="4"/>
-<text class="dg-small" x="172" y="124" text-anchor="middle">Amount held</text>
-<rect class="dg-resv" x="300" y="112" width="48" height="16" rx="4"/>
-<text class="dg-small" x="348" y="146" text-anchor="end">Reserved</text>
+<rect class="dg-hold" x="37" y="112" width="251" height="16" rx="8"/>
+<text class="dg-small" x="162.5" y="124" text-anchor="middle">Amount held</text>
+<rect class="dg-resv" x="290" y="112" width="20" height="16" rx="8"/>
+<text class="dg-small dg-small--accent" x="310" y="146" text-anchor="end">Reserved</text>
 </svg>
 </figure>
       <p>Funding follows one rule: Department capacity first, the Directorate envelope for the remainder. If both together can’t cover the request, submission is blocked.</p>

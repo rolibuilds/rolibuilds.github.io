@@ -71,7 +71,8 @@
 .dg-dot { fill: var(--color-bg); stroke: var(--color-text); stroke-width: 2; }
 .dg-dot--accent { fill: var(--color-accent); stroke: var(--color-accent); }
 .dg-hold { fill: var(--color-surface-alt); stroke: var(--color-border-strong); }
-.dg-resv { fill: var(--color-border-strong); }
+.dg-resv { fill: var(--color-accent); }
+.dg-small--accent { fill: var(--color-accent); font-weight: 650; }
 .dg-seg { stroke: var(--color-border-strong); stroke-width: 1.5; }
 .dg-seg--dep { fill: var(--color-surface-alt); }
 .dg-seg--dir { fill: var(--color-accent-soft); }
