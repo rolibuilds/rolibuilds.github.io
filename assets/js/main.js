@@ -570,11 +570,12 @@
   if (!btn || !('IntersectionObserver' in window)) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var NS = 'http://www.w3.org/2000/svg', timer;
+  var BEAM_DURATION_MS = 2500;  /* one lap, constant speed */
   /* Streak shape, in % of the perimeter (pathLength = 100). Every segment ends at the same head position. */
-  var HEAD = 10;        /* white core, full opacity */
-  var TAIL_TOTAL = 45;  /* longest tail segment = whole fading tail */
+  var HEAD = 12;        /* white core, full opacity */
+  var TAIL_TOTAL = 65;  /* longest tail segment = whole fading tail */
   /* [class, length %, opacity, stroke width]: five stacked tail segments, so the fade toward the back is smooth */
-  var TAIL = [['beam-tail', TAIL_TOTAL, 0.07, 1.5], ['beam-tail', 36, 0.10, 1.5], ['beam-tail', 27, 0.14, 1.5], ['beam-tail', 18, 0.20, 1.5], ['beam-tail', 10, 0.30, 1.5]];
+  var TAIL = [['beam-tail', TAIL_TOTAL, 0.06, 1.5], ['beam-tail', 52, 0.09, 1.5], ['beam-tail', 39, 0.13, 1.5], ['beam-tail', 26, 0.19, 1.5], ['beam-tail', 12, 0.30, 1.5]];
   var CORE = ['beam-core', HEAD, 1, 1.5];
   function stop() {
     clearTimeout(timer);
@@ -594,7 +595,7 @@
     rect.setAttribute('stroke-dasharray', spec[1] + ' ' + (100 - spec[1]));
     rect.setAttribute('opacity', spec[2]);
     rect.style.setProperty('--from', spec[1]);
-    rect.style.setProperty('--to', spec[1] - 200);
+    rect.style.setProperty('--to', spec[1] - 100);
     parent.appendChild(rect);
   }
   function play() {
@@ -603,6 +604,7 @@
     var id = 'beam-blur-' + Date.now();
     var svg = document.createElementNS(NS, 'svg');
     svg.setAttribute('class', 'beam-svg');
+    svg.style.setProperty('--beam-dur', BEAM_DURATION_MS + 'ms');
     svg.setAttribute('aria-hidden', 'true');
     svg.setAttribute('focusable', 'false');
     svg.setAttribute('width', w); svg.setAttribute('height', h);
@@ -625,7 +627,7 @@
     btn.classList.add('is-beaming');
     btn.appendChild(svg);
     svg.addEventListener('animationend', function (e) { if (e.target === svg) stop(); });
-    timer = setTimeout(stop, 5000);
+    timer = setTimeout(stop, BEAM_DURATION_MS + 500);
   }
   var io = new IntersectionObserver(function (entries) {
     if (!entries.some(function (e) { return e.isIntersecting; })) return;
