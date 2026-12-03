@@ -173,4 +173,3 @@
 .cs .section .wrap > p[data-reveal] { max-width: none; }
 .cs .section .wrap > .hero__target { width: 100%; }
 .cs .section .wrap > p.cs-funding[data-reveal] { max-width: var(--measure); }
-.cs .section .wrap > p.hero__target[data-reveal] { max-width: var(--measure); }
