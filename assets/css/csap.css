@@ -1,10 +1,15 @@
 /* CSAP case-study page. Loaded after styles.css; uses only its tokens. */
-/* Hero (reuses .hero, .eyebrow, .lead, .hero__figures) */
-.hero--sub { min-height: auto; }
+/* Hero (reuses .hero, .eyebrow, .lead, .card) */
+:root { --cs-bar-h: 2.875rem; }
+.hero--sub { min-height: calc(100svh - var(--header-h) - var(--cs-bar-h)); }
 .hero--sub .hero__inner { grid-template-columns: minmax(0, 1fr); }
 .hero--sub h1 { max-width: 24ch; }
-.hero--sub .hero__figures { align-items: flex-start; margin-top: var(--space-4); }
-.hero--sub .hero__figures li { align-content: start; }
+.cs-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); align-self: stretch; width: 100%; margin-top: var(--space-4); }
+.cs-stats .card { gap: .25rem; justify-content: flex-start; }
+.cs-stats .card:hover { border-color: var(--color-border); }
+.cs-stats strong { font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem); font-weight: 740; line-height: 1.1; letter-spacing: -.02em; }
+.cs-stats span { font-size: .875rem; line-height: 1.35; color: var(--color-muted); }
+@media (max-width: 39.99rem) { .cs-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .cs__back { margin-bottom: var(--space-3); font-size: .875rem; }
 .hero--sub .cs__back { order: -1; }
 .cs__back a { color: var(--color-muted); }
