@@ -1001,8 +1001,8 @@ a.contact-cta[href]:hover { color: var(--color-accent-hover); background: var(--
    ========================================================================== */
 @media (prefers-reduced-motion: no-preference) {
   [data-beam].is-beaming { position: relative; }
-  [data-beam] > .beam-svg { position: absolute; top: 0; left: 0; overflow: visible; pointer-events: none; animation: beam-fade 4.5s linear 1 both; }
-  [data-beam] .beam-seg { fill: none; stroke-linecap: round; animation: beam-run 4.5s linear 1 both; }
+  [data-beam] > .beam-svg { position: absolute; top: 0; left: 0; overflow: visible; pointer-events: none; animation: beam-fade 5s linear 1 both; }
+  [data-beam] .beam-seg { fill: none; stroke-linecap: round; animation: beam-run 5s linear 1 both; }
   [data-beam] .beam-core { stroke: #ffffff; }
   [data-beam] .beam-tail { stroke: #d9dde3; }
 }

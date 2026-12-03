@@ -590,7 +590,7 @@
     rect.setAttribute('stroke-dasharray', spec[1] + ' ' + (100 - spec[1]));
     rect.setAttribute('opacity', spec[2]);
     rect.style.setProperty('--from', spec[1]);
-    rect.style.setProperty('--to', spec[1] - 100);
+    rect.style.setProperty('--to', spec[1] - 200);
     parent.appendChild(rect);
   }
   function play() {
