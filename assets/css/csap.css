@@ -107,7 +107,7 @@
 .section--tint .dg-node:not(.dg-node--planned):not(.dg-node--accent):not(.dg-node--end) { fill: var(--color-bg); }
 .section--tint .dg-node--end { fill: var(--color-surface-alt); }
 .dg-text--strong { font-weight: 700; }
-.cs__bridge { color: var(--color-muted); }
+.cs__bridge { max-width: none; text-align: center; color: var(--color-muted); }
 
 /* Funding scenarios: three .card in a .card-grid */
 @media (min-width: 40rem) and (max-width: 47.99rem) { .card-grid--3, .card-grid--2 { grid-template-columns: minmax(0, 1fr); } }
@@ -150,3 +150,13 @@
 .cs-details .proof-points li { break-inside: avoid; padding-block: .125rem; }
 
 .cs .card__title + p { margin-top: var(--space-1); }
+
+/* Section heading with a short intro beside it (avoids a lone narrow paragraph under the heading) */
+.cs-head { max-width: none; }
+.cs-head p { max-width: none; margin-top: var(--space-2); }
+@media (min-width: 56rem) {
+  .cs-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-4); align-items: end; }
+  .cs-head p { margin-top: 0; }
+}
+.cs .section .wrap > p[data-reveal] { max-width: none; }
+.cs .section .wrap > .hero__target { width: 100%; }
