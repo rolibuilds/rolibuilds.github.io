@@ -207,26 +207,34 @@
 </svg>
         </div>
       </figure>
-      <p>Funding follows one rule: Department capacity first, the Directorate envelope for the remainder. If both together can’t cover the request, submission is blocked.</p>
-      <figure class="split" id="visual-split" role="img" aria-label="Illustrative example, fictional data: a spending request of HUF 800,000 is funded by Department 500,000 and Directorate 300,000.">
-<p class="split__eyebrow">Illustrative example · Fictional data</p>
-<p class="split__title">A spending request of <span class="nowrap">HUF 800,000</span></p>
-<p class="split__figure">800,000 <span>HUF</span></p>
-<div class="split__bar"><span class="split__seg split__seg--dep" style="flex-grow:500"></span><span class="split__seg split__seg--dir" style="flex-grow:300"></span></div>
-<div class="split__legend">
-<p class="split__item split__item--dep"><span class="split__name"><i aria-hidden="true"></i>Department</span><strong>500,000</strong></p>
-<p class="split__item split__item--dir"><span class="split__name"><i aria-hidden="true"></i>Directorate</span><strong>300,000</strong></p>
-</div>
-<p class="split__note">Illustrative scenario, not actual company financial data.</p>
-</figure>
-      <table class="cs-table">
-        <thead><tr><th scope="col">Scenario</th><th scope="col">Example (fictional, HUF)</th><th scope="col">Result</th></tr></thead>
-        <tbody>
-          <tr><th scope="row" data-label="Scenario">Department only</th><td data-label="Example (fictional, HUF)">Request 600,000, Department available 1,000,000</td><td data-label="Result"><span class="cs__line">Department 600,000</span><span class="cs__line">Directorate 0</span></td></tr>
-          <tr><th scope="row" data-label="Scenario">Directorate only</th><td data-label="Example (fictional, HUF)">Request 700,000, Department available 0, Directorate 2,000,000</td><td data-label="Result"><span class="cs__line">Department 0</span><span class="cs__line">Directorate 700,000</span></td></tr>
-          <tr><th scope="row" data-label="Scenario">Split</th><td data-label="Example (fictional, HUF)">Request 800,000, Department available 500,000, Directorate 2,000,000</td><td data-label="Result"><span class="cs__line">Department 500,000</span><span class="cs__line">Directorate 300,000</span></td></tr>
-        </tbody>
-      </table>
+      <p data-reveal>Funding follows one rule: Department capacity first, the Directorate envelope for the remainder. If both together can’t cover the request, submission is blocked.</p>
+      <p class="facts-label" data-reveal>Illustrative examples · fictional data</p>
+      <ul class="card-grid card-grid--3">
+        <li data-reveal><article class="card fund">
+          <h3 class="card__title">Department only</h3>
+          <p class="fund__figure"><span>Request</span>HUF 600,000</p>
+          <div class="fund__bar" role="img" aria-label="Department 600,000 of HUF 600,000, Directorate 0" data-split="dept" style="--dept: 100%"><span class="fund__seg fund__seg--dep"></span><span class="fund__seg fund__seg--dir"></span></div>
+          <p class="fund__line"><i class="fund__dot fund__dot--dep" aria-hidden="true"></i>Department 600,000</p>
+          <p class="fund__line"><i class="fund__dot fund__dot--dir" aria-hidden="true"></i>Directorate 0</p>
+          <p class="fund__avail">Department available 1,000,000</p>
+        </article></li>
+        <li data-reveal><article class="card fund">
+          <h3 class="card__title">Directorate only</h3>
+          <p class="fund__figure"><span>Request</span>HUF 700,000</p>
+          <div class="fund__bar" role="img" aria-label="Department 0, Directorate 700,000 of HUF 700,000" data-split="dir" style="--dept: 0%"><span class="fund__seg fund__seg--dep"></span><span class="fund__seg fund__seg--dir"></span></div>
+          <p class="fund__line"><i class="fund__dot fund__dot--dep" aria-hidden="true"></i>Department 0</p>
+          <p class="fund__line"><i class="fund__dot fund__dot--dir" aria-hidden="true"></i>Directorate 700,000</p>
+          <p class="fund__avail">Department available 0 · Directorate available 2,000,000</p>
+        </article></li>
+        <li data-reveal><article class="card fund">
+          <h3 class="card__title">Split</h3>
+          <p class="fund__figure"><span>Request</span>HUF 800,000</p>
+          <div class="fund__bar" role="img" aria-label="Department 500,000 and Directorate 300,000 of HUF 800,000" data-split="both" style="--dept: 62.5%"><span class="fund__seg fund__seg--dep"></span><span class="fund__seg fund__seg--dir"></span></div>
+          <p class="fund__line"><i class="fund__dot fund__dot--dep" aria-hidden="true"></i>Department 500,000</p>
+          <p class="fund__line"><i class="fund__dot fund__dot--dir" aria-hidden="true"></i>Directorate 300,000</p>
+          <p class="fund__avail">Department available 500,000 · Directorate available 2,000,000</p>
+        </article></li>
+      </ul>
     </div>
   </section>
 
