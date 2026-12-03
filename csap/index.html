@@ -241,38 +241,36 @@
     <section class="section" id="decisions" aria-labelledby="decisions-t">
     <div class="wrap">
       <div class="section__head" data-reveal><h2 id="decisions-t">Design decisions</h2></div>
-      <p>Each decision below follows one principle: the financial position must be right at every step, not only at the end.</p>
-      <ol class="cs__decisions">
-        <li><strong>Hold first, reservation at commitment.</strong> I was determined not to check the budget only at approval. While a request waits, its amount is held, so no other request can claim the same part of the budget.</li>
-        <li><strong>Department first, Directorate second.</strong> The local budget owner’s capacity is used first and the central envelope covers only the remainder. The rule decides the funding source, not a manual choice.</li>
-        <li><strong>Exchange rate fixed at submission.</strong> The approver sees the HUF value that gets committed. Re-pricing at approval would be more precise, but for an MVP this is the right trade-off, and it could be added later.</li>
-        <li><strong>The backend decides.</strong> Buttons can be hidden in the interface, but every action is checked again against who the user is and whose turn it is.</li>
-      </ol>
+      <p data-reveal>Each decision below follows one principle: the financial position must be right at every step, not only at the end.</p>
+      <ul class="card-grid card-grid--2">
+        <li data-reveal><article class="card"><h3 class="card__title">Hold first, reservation at commitment.</h3><p>I was determined not to check the budget only at approval. While a request waits, its amount is held, so no other request can claim the same part of the budget.</p></article></li>
+        <li data-reveal><article class="card"><h3 class="card__title">Department first, Directorate second.</h3><p>The local budget owner’s capacity is used first and the central envelope covers only the remainder. The rule decides the funding source, not a manual choice.</p></article></li>
+        <li data-reveal><article class="card"><h3 class="card__title">Exchange rate fixed at submission.</h3><p>The approver sees the HUF value that gets committed. Re-pricing at approval would be more precise, but for an MVP this is the right trade-off, and it could be added later.</p></article></li>
+        <li data-reveal><article class="card"><h3 class="card__title">The backend decides.</h3><p>Buttons can be hidden in the interface, but every action is checked again against who the user is and whose turn it is.</p></article></li>
+      </ul>
     </div>
   </section>
 
     <section class="section" id="controls" aria-labelledby="controls-t">
     <div class="wrap">
       <div class="section__head" data-reveal><h2 id="controls-t">Controls</h2></div>
-      <h3 id="budget-controls-t">Budget controls</h3>
-      <table class="cs-table" aria-labelledby="budget-controls-t">
-        <thead><tr><th scope="col">Control</th><th scope="col">What it protects</th><th scope="col">How it works</th><th scope="col">How I tested it</th></tr></thead>
-        <tbody>
-          <tr><th scope="row" data-label="Control">Fresh revalidation</th><td data-label="What it protects">Stale budget context</td><td data-label="How it works">Capacity is recalculated just before submission: available = approved budget minus pending holds minus active commitments</td><td data-label="How I tested it">Changed context between calculation and submit</td></tr>
-          <tr><th scope="row" data-label="Control">Complete protection first</th><td data-label="What it protects">Funding gaps</td><td data-label="How it works">Holds are released only after the reservations are proven to cover the full committed amount</td><td data-label="How I tested it">End-to-end approval in all three funding cases</td></tr>
-          <tr><th scope="row" data-label="Control">Duplicate and recovery guard</th><td data-label="What it protects">Double financial impact</td><td data-label="How it works">One reservation per request and scope; a retry reuses valid state only if the amounts match</td><td data-label="How I tested it">Partial-commit retry, duplicate attempts</td></tr>
-          <tr><th scope="row" data-label="Control">Reject release</th><td data-label="What it protects">Stale reserved capacity</td><td data-label="How it works">Reject releases both holds and creates no reservation</td><td data-label="How I tested it">Rejection at both stages, including split funding</td></tr>
-          <tr><th scope="row" data-label="Control">Clarification invariance</th><td data-label="What it protects">Accidental funding movement</td><td data-label="How it works">Holds stay unchanged through a clarification round</td><td data-label="How I tested it">Round trips at both stages</td></tr>
-        </tbody>
-      </table>
-      <h3 id="process-controls-t">Process and authorisation controls</h3>
-      <table class="cs-table" aria-labelledby="process-controls-t">
-        <thead><tr><th scope="col">Control</th><th scope="col">What it protects</th><th scope="col">How it works</th><th scope="col">How I tested it</th></tr></thead>
-        <tbody>
-          <tr><th scope="row" data-label="Control">One clarification round</th><td data-label="What it protects">Endless loops</td><td data-label="How it works">A second round per stage is blocked</td><td data-label="How I tested it">Second-round attempt</td></tr>
-          <tr><th scope="row" data-label="Control">Backend authority</th><td data-label="What it protects">Unauthorised decisions</td><td data-label="How it works">The current user must be the assigned approver or responder</td><td data-label="How I tested it">Invalid-responder test</td></tr>
-        </tbody>
-      </table>
+      <div class="card cs-tablecard" data-reveal>
+        <table class="cs-table cs-table--controls">
+          <colgroup><col><col><col><col></colgroup>
+          <thead><tr><th scope="col" class="facts-label">Control</th><th scope="col" class="facts-label">What it protects</th><th scope="col" class="facts-label">How it works</th><th scope="col" class="facts-label">How I tested it</th></tr></thead>
+          <tbody>
+            <tr class="cs-group"><th scope="colgroup" colspan="4" class="facts-label">Budget controls</th></tr>
+            <tr><th scope="row" data-label="Control">Fresh revalidation</th><td data-label="What it protects">Stale budget context</td><td data-label="How it works">Capacity is recalculated just before submission: available = approved budget minus pending holds minus active commitments</td><td data-label="How I tested it">Changed context between calculation and submit</td></tr>
+            <tr><th scope="row" data-label="Control">Complete protection first</th><td data-label="What it protects">Funding gaps</td><td data-label="How it works">Holds are released only after the reservations are proven to cover the full committed amount</td><td data-label="How I tested it">End-to-end approval in all three funding cases</td></tr>
+            <tr><th scope="row" data-label="Control">Duplicate and recovery guard</th><td data-label="What it protects">Double financial impact</td><td data-label="How it works">One reservation per request and scope; a retry reuses valid state only if the amounts match</td><td data-label="How I tested it">Partial-commit retry, duplicate attempts</td></tr>
+            <tr><th scope="row" data-label="Control">Reject release</th><td data-label="What it protects">Stale reserved capacity</td><td data-label="How it works">Reject releases both holds and creates no reservation</td><td data-label="How I tested it">Rejection at both stages, including split funding</td></tr>
+            <tr><th scope="row" data-label="Control">Clarification invariance</th><td data-label="What it protects">Accidental funding movement</td><td data-label="How it works">Holds stay unchanged through a clarification round</td><td data-label="How I tested it">Round trips at both stages</td></tr>
+            <tr class="cs-group"><th scope="colgroup" colspan="4" class="facts-label">Process and authorisation controls</th></tr>
+            <tr><th scope="row" data-label="Control">One clarification round</th><td data-label="What it protects">Endless loops</td><td data-label="How it works">A second round per stage is blocked</td><td data-label="How I tested it">Second-round attempt</td></tr>
+            <tr><th scope="row" data-label="Control">Backend authority</th><td data-label="What it protects">Unauthorised decisions</td><td data-label="How it works">The current user must be the assigned approver or responder</td><td data-label="How I tested it">Invalid-responder test</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
 
