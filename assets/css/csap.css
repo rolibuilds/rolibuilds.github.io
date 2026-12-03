@@ -101,3 +101,5 @@
 .split__item--dep strong { padding-left: 1.15rem; }
 .split__note { margin-top: var(--space-2); }
 .nowrap { white-space: nowrap; }
+
+.cs__line { display: block; }
