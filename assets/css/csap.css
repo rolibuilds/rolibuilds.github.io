@@ -53,7 +53,7 @@
 /* Diagrams: inline SVG, theme tokens only */
 .dg { margin-block: var(--space-3); }
 .dg svg { display: block; width: 100%; height: auto; max-width: 22.5rem; margin-inline: 0; overflow: visible; }
-.dg--hold svg, .dg--split svg { max-width: 40rem; }
+.dg--hold svg { max-width: 40rem; }
 .dg figcaption { margin-top: var(--space-1); font-size: .875rem; color: var(--color-muted); max-width: var(--measure); }
 .dg-node { fill: var(--color-surface); stroke: var(--color-border-strong); stroke-width: 1.5; }
 .dg-node--end { fill: var(--color-surface-alt); }
@@ -76,3 +76,27 @@
 .dg-seg { stroke: var(--color-border-strong); stroke-width: 1.5; }
 .dg-seg--dep { fill: var(--color-surface-alt); }
 .dg-seg--dir { fill: var(--color-accent-soft); }
+
+/* Funding split card */
+.split { margin: var(--space-3) 0; max-width: 32rem; padding: var(--space-3); background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius); }
+.split > * + * { margin-top: 0; }
+.split p { max-width: none; }
+.split__eyebrow, .split__note { font-size: .8125rem; color: var(--color-muted); }
+.split__title { margin-top: var(--space-1); font-weight: 650; }
+.split__figure { font-size: clamp(2rem, 8vw, 2.75rem); font-weight: 700; line-height: 1.15; letter-spacing: -.01em; }
+.split__figure span { font-size: .5em; font-weight: 600; color: var(--color-muted); letter-spacing: 0; }
+.split__bar { display: flex; gap: 4px; height: 1.25rem; margin-top: var(--space-2); }
+.split__seg { flex-basis: 0; min-width: 0; }
+.split__seg--dep { background: var(--color-accent); border-radius: 99px 4px 4px 99px; }
+.split__seg--dir { background: var(--color-border-strong); border-radius: 4px 99px 99px 4px; }
+.split__legend { display: grid; grid-template-columns: 5fr 3fr; gap: 4px; margin-top: var(--space-1); }
+.split__item { display: flex; flex-direction: column; font-size: .9375rem; line-height: 1.35; }
+.split__item--dir { text-align: right; align-items: flex-end; }
+.split__name { display: inline-flex; align-items: center; gap: .4rem; }
+.split__name i { width: .75rem; height: .75rem; border-radius: 50%; flex: none; }
+.split__item--dep i { background: var(--color-accent); }
+.split__item--dir i { background: var(--color-border-strong); }
+.split__item strong { font-size: 1rem; }
+.split__item--dep strong { padding-left: 1.15rem; }
+.split__note { margin-top: var(--space-2); }
+.nowrap { white-space: nowrap; }
