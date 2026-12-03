@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="/assets/css/styles.css?v=20261203d">
 <link rel="stylesheet" href="/assets/css/csap.css?v=20261203d">
 <script src="/assets/js/main.js?v=20261125t" defer></script>
-<script src="/assets/js/csap-toc.js?v=20261203a" defer></script>
+<script src="/assets/js/csap-toc.js?v=20261203b" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -68,14 +68,15 @@
     </div>
   </section>
 
-  <div class="wrap cs-toc__wrap">
-    <nav class="cs-toc" aria-label="On this page" data-reveal>
+  <div class="cs-toc__sentinel" aria-hidden="true"></div>
+  <nav class="cs-toc wrap" aria-label="On this page">
+    <div class="cs-toc__inner">
       <button type="button" class="cs-toc__btn" aria-expanded="false" aria-controls="cs-toc-list">On this page<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button>
       <ul class="cs-toc__list" id="cs-toc-list">
-        <li><a href="#why">Why</a></li><li><a href="#status">Status</a></li><li><a href="#how">How it works</a></li><li><a href="#decisions">Decisions</a></li><li><a href="#controls">Controls</a></li><li><a href="#build">Testing</a></li><li><a href="#limits">Limits</a></li>
+        <li><a href="#why">Why</a></li><li><a href="#status">Status</a></li><li><a href="#how">How it works</a></li><li><a href="#decisions">Decisions</a></li><li><a href="#controls">Controls</a></li><li><a href="#build">Testing</a></li>
       </ul>
-    </nav>
-  </div>
+    </div>
+  </nav>
 
 <section class="section" id="why" aria-labelledby="why-t">
     <div class="wrap">
