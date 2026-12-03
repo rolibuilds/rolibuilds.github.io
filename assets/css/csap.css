@@ -189,3 +189,11 @@
   .cs-stats--build .card { justify-content: center; padding-block: var(--space-1); }
   .cs-stats--build strong { font-size: clamp(1.75rem, 1.2rem + 1.2vw, 2.25rem); }
 }
+
+/* Swimlane diagram (wide, >= 64rem): replaces the wide lifecycle and timeline diagrams in "How it works" */
+.sw-lane { fill: var(--color-surface); stroke: var(--color-border); stroke-width: 1; }
+.sw-title { fill: var(--color-text); font: 700 18px var(--font-sans); }
+.sw-sub, .sw-muted { fill: var(--color-muted); font: 500 15px var(--font-sans); }
+.sw-label { fill: var(--color-text); font: 500 15px var(--font-sans); }
+.sw-bar { fill: var(--color-accent-soft); }
+@media (min-width: 64rem) { .dg--hold { display: none; } }
