@@ -182,3 +182,10 @@
 .cs .section .wrap > p[data-reveal] { max-width: none; }
 .cs .section .wrap > .hero__target { width: 100%; }
 .cs .section .wrap > p.cs-funding[data-reveal] { max-width: var(--measure); }
+@media (min-width: 56rem) {
+  .cs #build .about-open__inner:has(> .about-open__art) { align-items: stretch; }
+  .cs #build .about-open__art { display: grid; }
+  .cs-stats.cs-stats--build { grid-template-rows: repeat(3, minmax(0, 1fr)); align-self: stretch; }
+  .cs-stats--build .card { justify-content: center; padding-block: var(--space-1); }
+  .cs-stats--build strong { font-size: clamp(1.75rem, 1.2rem + 1.2vw, 2.25rem); }
+}
