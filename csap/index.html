@@ -29,7 +29,7 @@
 <link rel="preload" href="/assets/fonts/InterVariable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/js/theme-init.js?v=20261124"></script>
 <link rel="stylesheet" href="/assets/css/styles.css?v=20261203d">
-<link rel="stylesheet" href="/assets/css/csap.css?v=20261203d">
+<link rel="stylesheet" href="/assets/css/csap.css?v=20261203e">
 <script src="/assets/js/main.js?v=20261125t" defer></script>
 </head>
 <body>
@@ -89,9 +89,8 @@
     <section class="cs__section" id="how" aria-labelledby="how-t">
       <h2 id="how-t">How it works</h2>
       <figure class="dg dg--life" id="diagram-lifecycle">
-<svg viewBox="0 0 360 560" role="img" aria-labelledby="dl-t dl-d">
-<title id="dl-t">Request lifecycle</title>
-<desc id="dl-d">A request moves from Draft to Submitted, then Pending Direct Manager Approval, then Pending Department Lead Approval, then Approved. Both approval stages can reject the request. Each approval stage can send a clarification back to the previous stage. A planned Completed state follows Approved.</desc>
+<p class="sr-only" id="dl-d">A request moves from Draft to Submitted, then Pending Direct Manager Approval, then Pending Department Lead Approval, then Approved. Both approval stages can reject the request, which ends as Rejected. Each approval stage can send a clarification back to the previous stage. A planned Completed state follows Approved.</p>
+<svg viewBox="0 0 360 560" role="img" aria-label="Request lifecycle state diagram" aria-describedby="dl-d">
 <defs><marker id="dg-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head" d="M0 0 10 5 0 10z"/></marker></defs>
 <rect class="dg-node" x="80" y="16" width="170" height="48" rx="8"/><text class="dg-text" text-anchor="middle"><tspan x="165" y="44.5">Draft</tspan></text>
 <rect class="dg-node" x="80" y="96" width="170" height="48" rx="8"/><text class="dg-text" text-anchor="middle"><tspan x="165" y="124.5">Submitted</tspan></text>
@@ -116,13 +115,10 @@
 <rect class="dg-node dg-node--planned" x="20" y="540" width="44" height="12" rx="3"/><text class="dg-small" x="76" y="550">Planned, not yet built</text>
 </g>
 </svg>
-<figcaption>Text version: Draft, Submitted, Pending Direct Manager Approval, Pending Department Lead Approval, Approved. Either approval stage can reject (the request ends as Rejected) or send a clarification back to the previous stage. Completed is planned.</figcaption>
 </figure>
       <p>A request is submitted, converted to HUF if needed, and checked against the available budget. The amount is held while the request waits for approval. Final approval by the Department Lead is the commitment event: the hold becomes a budget reservation.</p>
       <figure class="dg dg--hold" id="diagram-hold-reservation">
-<svg viewBox="0 0 360 160" role="img" aria-labelledby="dh-t dh-d">
-<title id="dh-t">Hold and reservation timeline</title>
-<desc id="dh-d">Four steps in order: Submit, where the hold is created; Direct Manager approval; Department Lead approval; then the reservation is created and the hold released. The amount stays on hold from submission until final approval, when the hold becomes a reservation.</desc>
+<svg viewBox="0 0 360 160" role="img" aria-label="Hold and reservation timeline: the hold is created at submit and stays through Direct Manager approval and Department Lead approval; at final approval the reservation is created and the hold released.">
 <line class="dg-axis" x1="45" y1="30" x2="300" y2="30"/>
 <circle class="dg-dot" cx="45" cy="30" r="8"/><circle class="dg-dot" cx="125" cy="30" r="8"/><circle class="dg-dot" cx="212" cy="30" r="8"/>
 <circle class="dg-dot dg-dot--accent" cx="300" cy="30" r="10"/>
@@ -135,7 +131,6 @@
 <rect class="dg-resv" x="300" y="112" width="48" height="16" rx="4"/>
 <text class="dg-small" x="348" y="146" text-anchor="end">Reserved</text>
 </svg>
-<figcaption>Text version: the amount is held from submission, through both approvals. At final approval by the Department Lead, the hold becomes a budget reservation.</figcaption>
 </figure>
       <p>Funding follows one rule: Department capacity first, the Directorate envelope for the remainder. If both together can’t cover the request, submission is blocked.</p>
       <figure class="dg dg--split" id="visual-split">
