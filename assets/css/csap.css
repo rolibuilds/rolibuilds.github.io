@@ -210,3 +210,6 @@
   .dg--life .dg__compact svg, .dg--hold .dg__compact svg { margin-inline: auto; }
 }
 @media (max-width: 63.99rem) { .cs__back a { padding-block: 4px; } }
+
+/* "How it works" caption sentence: shown only with the compact diagrams (below 64rem); the swimlane already says it */
+@media (min-width: 64rem) { .cs__bridge { display: none; } }
