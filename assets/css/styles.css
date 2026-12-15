@@ -911,8 +911,6 @@ a.contact-cta[href]:hover { color: var(--color-accent-hover); background: var(--
 .achievement__title { margin-bottom: var(--space-1); font-size: 1.125rem; font-weight: 700; letter-spacing: -.01em; }
 .achievement p { font-size: .9375rem; line-height: 1.55; }
 .leadership { margin-top: var(--space-5); max-width: var(--measure); }
-.exp-rec { margin-top: var(--space-5); max-width: 48rem; }
-.exp-rec .rec { height: auto; }
 .career .employers { margin-top: var(--space-5); }
 .csap__status { margin-top: var(--space-3); font-weight: 600; }
 .csap__cta { margin-top: var(--space-2); }
