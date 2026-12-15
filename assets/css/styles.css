@@ -863,6 +863,10 @@ a.contact-cta[href]:hover { color: var(--color-accent-hover); background: var(--
   .recs__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
   .recs__side { display: contents; }
 }
+/* Lead recommendation: same width as the career-card one, centred above the two below */
+@media (min-width: 56rem) {
+  .recs__grid > .rec:first-child { grid-column: 1 / -1; justify-self: center; width: 100%; max-width: 48rem; }
+}
 
 .rec__btn::after { content: "\2193" / ""; }
 .rec__btn[aria-expanded="true"]::after { content: "\2191" / ""; }
