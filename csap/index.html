@@ -69,8 +69,8 @@
         <h1 id="hero-title" data-reveal>CSAP: Corporate Services Automation Platform</h1>
         <p class="lead" data-reveal>A finance request and approval process with built-in budget controls, built on Microsoft Power Platform.</p>
         <ul class="cs-stats" data-reveal>
-          <li class="card"><strong>12</strong><span>custom tables</span></li>
-          <li class="card"><strong>12</strong><span>cloud flows</span></li>
+          <li class="card"><strong>14</strong><span>custom tables</span></li>
+          <li class="card"><strong>15</strong><span>cloud flows</span></li>
           <li class="card"><strong>2</strong><span>approval stages</span></li>
           <li class="card"><strong>5</strong><span>currencies (HUF base)</span></li>
         </ul>
@@ -113,7 +113,8 @@
           <tbody>
             <tr><th scope="row" data-label="Status">Implemented and tested</th><td data-label="What">Request submission, currency conversion, funding split, budget holds, two-stage approval, clarification, rejection, budget reservation at final approval. A 25-scenario regression set, all passing</td></tr>
             <tr><th scope="row" data-label="Status">Partly tested</th><td data-label="What">Multi-user security (limited by the test environment)</td></tr>
-            <tr><th scope="row" data-label="Status">Planned</th><td data-label="What">Actual costs and reconciliation, consumption and release of reservations, Power BI plan-versus-actual view, final user interface</td></tr>
+            <tr><th scope="row" data-label="Status">In progress</th><td data-label="What">Actual cost processing: consuming reservations when a cost is booked, with duplicate-submission protection. Main paths work in testing; failure recovery and concurrency testing are still open</td></tr>
+            <tr><th scope="row" data-label="Status">Planned</th><td data-label="What">Reconciliation, release of unused reservations, the Power BI plan-versus-actual view and the final user interface</td></tr>
             <tr><th scope="row" data-label="Status">Outside the MVP by choice</th><td data-label="What">Budget reallocation, multi-round clarification, re-pricing at approval (a fresh exchange-rate snapshot, with the difference settled against the budget)</td></tr>
           </tbody>
         </table>
@@ -302,12 +303,12 @@
       <div class="section__head" data-reveal><h2 id="technical-t">Technical details</h2></div>
       <div class="cs-stack">
         <details class="card cs-details" data-reveal>
-          <summary>Data model (12 custom tables)</summary>
-          <ul class="proof-points"><li>Approval</li><li>Budget Allocation</li><li>Budget Category</li><li>Budget Reservation</li><li>Cost Center</li><li>Department</li><li>Directorate</li><li>Employee</li><li>Financial Period</li><li>FX Rate</li><li>Request</li><li>Request Type</li></ul>
+          <summary>Data model (14 custom tables)</summary>
+          <ul class="proof-points"><li>Actual Cost</li><li>Actual Cost Allocation</li><li>Approval</li><li>Budget Allocation</li><li>Budget Category</li><li>Budget Reservation</li><li>Cost Center</li><li>Department</li><li>Directorate</li><li>Employee</li><li>Financial Period</li><li>FX Rate</li><li>Request</li><li>Request Type</li></ul>
         </details>
         <details class="card cs-details" data-reveal>
-          <summary>Cloud flows (12)</summary>
-          <ul class="proof-points"><li>Submit Request</li><li>Start Request Approval</li><li>Approve Approval</li><li>Approve Approval from App</li><li>Process Approval Decision</li><li>Process DL Final Approval</li><li>Reject Approval from App</li><li>Process Approval Rejection</li><li>Request Clarification from App</li><li>Process Clarification Request</li><li>Submit Clarification Response from App</li><li>Process Clarification Response</li></ul>
+          <summary>Cloud flows (15)</summary>
+          <ul class="proof-points"><li>Submit Request</li><li>Start Request Approval</li><li>Approve Approval</li><li>Approve Approval from App</li><li>Process Approval Decision</li><li>Process DL Final Approval</li><li>Reject Approval from App</li><li>Process Approval Rejection</li><li>Request Clarification from App</li><li>Process Clarification Request</li><li>Submit Clarification Response from App</li><li>Process Clarification Response</li><li>Process Actual Cost Recording</li><li>Consume Actual Cost Reservations</li><li>Persist Actual Cost Allocations</li></ul>
         </details>
         <details class="card cs-details" data-reveal>
           <summary>User interface (test build)</summary>
